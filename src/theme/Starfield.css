@@ -43,57 +43,61 @@
   transform: translate(-50%, -50%) rotate(-16deg);
 }
 
+/* Default sky (full site). The landing page overrides these further down. */
 .space-decor__saturn {
-  left: -8%;
-  top: 8%;
+  left: 0;
+  top: 6%;
   width: clamp(140px, 18vw, 220px);
   animation: float-y 9s ease-in-out infinite;
   filter: drop-shadow(0 0 28px rgba(255, 229, 102, 0.28));
 }
 
 .space-decor__pink {
-  right: -10%;
-  bottom: 2%;
+  right: 3%;
+  bottom: 0;
   width: clamp(88px, 12vw, 160px);
   animation: float-y 7.5s 0.8s ease-in-out infinite;
   filter: drop-shadow(0 0 24px rgba(255, 78, 205, 0.32));
 }
 
 .space-decor__moon {
-  left: -12px;
-  top: 11%;
+  left: 1%;
+  top: 52%;
   width: clamp(44px, 6vw, 78px);
   animation: float-y 8s 0.4s ease-in-out infinite;
 }
 
 .space-decor__mint {
-  right: 4%;
-  top: 44%;
+  right: 0;
+  top: 50%;
   width: clamp(40px, 5.5vw, 72px);
   animation: float-y 6.5s 1.2s ease-in-out infinite;
   filter: drop-shadow(0 0 16px rgba(110, 243, 177, 0.28));
 }
 
 .space-decor__cyan {
-  left: -8px;
-  bottom: 10%;
+  left: 0;
+  bottom: 14%;
   width: clamp(32px, 4.5vw, 56px);
   animation: float-y 7s 0.2s ease-in-out infinite;
   filter: drop-shadow(0 0 14px rgba(0, 255, 255, 0.35));
 }
 
 .space-decor__satellite {
-  right: -1%;
-  top: auto;
-  bottom: 34%;
+  right: 5%;
+  top: 22%;
+  bottom: auto;
   left: auto;
   width: clamp(56px, 8vw, 88px);
+  /* `rotate` stays separate from float-y's transform so both apply. */
+  rotate: -24deg;
   animation: float-y 10s 0.6s ease-in-out infinite;
 }
 
 .space-decor__asteroids {
-  left: 1%;
-  top: 12%;
+  left: auto;
+  right: 14%;
+  top: 11%;
   width: clamp(48px, 7vw, 90px);
   opacity: 0.7;
   animation: float-y 11s ease-in-out infinite;
@@ -188,6 +192,89 @@
   }
 }
 
+/* ── Full site: symmetric gutter columns (landing overrides below) ──────────
+   --sky-slot is the inner edge of each side gutter beside --content-max.
+   Left and right use mirrored tops so the sky feels balanced without dots
+   on top of the article column. */
+
+.app:not(.app--landing) .space-decor {
+  --sky-slot: max(8px, calc(50% - var(--content-max) / 2));
+}
+
+.app:not(.app--landing) .space-decor__orbit {
+  width: min(calc(var(--content-max) + 100px), 94vw);
+  height: min(48vw, 600px);
+}
+
+.app:not(.app--landing) .space-decor__saturn {
+  left: max(0px, calc(var(--sky-slot) - clamp(72px, 12vw, 140px) - 4%));
+  top: 6%;
+  width: clamp(120px, 14vw, 200px);
+}
+
+.app:not(.app--landing) .space-decor__moon {
+  left: max(0px, calc(var(--sky-slot) - 100px));
+  top: 46%;
+  width: clamp(42px, 5vw, 68px);
+}
+
+.app:not(.app--landing) .space-decor__cyan {
+  /* Same gutter as Saturn: well inside the margin, not hugging the content column. */
+  left: max(0px, calc(var(--sky-slot) - clamp(80px, 13vw, 128px)));
+  right: auto;
+  bottom: 15%;
+  top: auto;
+}
+
+.app:not(.app--landing) .space-decor__sparkle--a {
+  display: block;
+  left: max(24px, calc(var(--sky-slot) + 48px));
+  top: 28%;
+}
+
+.app:not(.app--landing) .space-decor__asteroids {
+  right: max(8px, calc(var(--sky-slot) - 16px));
+  left: auto;
+  top: 8%;
+}
+
+.app:not(.app--landing) .space-decor__satellite {
+  right: max(12px, calc(var(--sky-slot) + 8px));
+  left: auto;
+  top: 23%;
+  rotate: -22deg;
+}
+
+.app:not(.app--landing) .space-decor__mint {
+  right: max(0px, calc(var(--sky-slot) - 128px));
+  left: auto;
+  top: 51%;
+}
+
+.app:not(.app--landing) .space-decor__sparkle--b {
+  right: max(28px, calc(var(--sky-slot) + 52px));
+  left: auto;
+  top: 27%;
+}
+
+.app:not(.app--landing) .space-decor__pink {
+  right: max(0px, calc(var(--sky-slot) - clamp(48px, 9vw, 88px)));
+  bottom: 0;
+}
+
+.app:not(.app--landing) .space-decor__sparkle--c {
+  right: max(20px, calc(var(--sky-slot) + 36px));
+  left: auto;
+  bottom: 26%;
+  top: auto;
+}
+
+@media (max-width: 900px) {
+  .app:not(.app--landing) .space-decor__sparkle--a {
+    display: none;
+  }
+}
+
 /* Phones: keep a couple of planets, drop the rest so the ram and the text
    have the sky to themselves. */
 @media (max-width: 720px) {
@@ -200,6 +287,14 @@
   .space-decor__sparkle--c,
   .space-decor__sparkle--d {
     display: none;
+  }
+
+  .app:not(.app--landing) .space-decor__moon {
+    left: 5%;
+    right: auto;
+    top: 58%;
+    opacity: 1;
+    width: clamp(44px, 6vw, 78px);
   }
 
   .space-decor__saturn {
@@ -285,7 +380,10 @@
     display: block;
     left: 27%;
     top: 9%;
+    width: 14px;
+    animation: sparkle-twinkle 3.4s ease-in-out infinite;
   }
+
 }
 
 /* Stacked (ram above the card): only the sky around the ram is free, so one

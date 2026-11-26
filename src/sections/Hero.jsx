@@ -8,7 +8,7 @@
 //   (used after the event).
 
 import React, { useEffect, useRef } from 'react';
-import { FaArrowRight, FaChevronDown } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
 import Countdown from '../components/Countdown.jsx';
 import { EVENT, HERO_CALLOUT, REGISTRATION_URL } from '../content/site.js';
 import { MINI_EVENT, MINI_EVENT_HASH } from '../content/miniEvent.js';
@@ -18,8 +18,8 @@ import './Hero.css';
 const Hero = () => {
   const artRef = useRef(null);
 
-  // The art leans a little toward the mouse. Skipped on touch screens and for
-  // visitors who prefer reduced motion.
+  // The art leans toward the mouse, and swiping over the ram spins it with
+  // soft zero-g momentum. Skipped on touch and for reduced-motion visitors.
   useEffect(() => {
     const art = artRef.current;
     const canTilt =
@@ -27,19 +27,68 @@ const Hero = () => {
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!art || !canTilt) return undefined;
 
-    let frame = 0;
+    let tiltFrame = 0;
+    let spinFrame = 0;
+    let spin = 0;
+    let velocity = 0;
+    let lastX = null;
+    let lastY = null;
+    let dragging = false;
+
+    const SENSITIVITY = 0.18;
+    const FRICTION = 0.988;
+    const MAX_VELOCITY = 6;
+    const MIN_VELOCITY = 0.015;
+
     const onPointerMove = (event) => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        art.style.setProperty('--tilt-x', (event.clientX / window.innerWidth - 0.5).toFixed(3));
-        art.style.setProperty('--tilt-y', (event.clientY / window.innerHeight - 0.5).toFixed(3));
-      });
+      if (!tiltFrame) {
+        tiltFrame = requestAnimationFrame(() => {
+          tiltFrame = 0;
+          art.style.setProperty('--tilt-x', (event.clientX / window.innerWidth - 0.5).toFixed(3));
+          art.style.setProperty('--tilt-y', (event.clientY / window.innerHeight - 0.5).toFixed(3));
+        });
+      }
+
+      const rect = art.getBoundingClientRect();
+      const over =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+
+      if (over && lastX !== null) {
+        const dx = event.clientX - lastX;
+        const dy = event.clientY - lastY;
+        velocity += dx * SENSITIVITY + dy * (SENSITIVITY * 0.4);
+        if (velocity > MAX_VELOCITY) velocity = MAX_VELOCITY;
+        if (velocity < -MAX_VELOCITY) velocity = -MAX_VELOCITY;
+      }
+
+      dragging = over;
+      lastX = over ? event.clientX : null;
+      lastY = over ? event.clientY : null;
     };
+
+    const tick = () => {
+      spinFrame = requestAnimationFrame(tick);
+
+      if (Math.abs(velocity) > MIN_VELOCITY) {
+        spin += velocity;
+        // While swiping, light drag so it tracks the hand; otherwise coast in zero-g.
+        velocity *= dragging ? 0.94 : FRICTION;
+        art.style.setProperty('--spin', spin.toFixed(2));
+      } else if (!dragging) {
+        velocity = 0;
+      }
+    };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    spinFrame = requestAnimationFrame(tick);
+
     return () => {
       window.removeEventListener('pointermove', onPointerMove);
-      cancelAnimationFrame(frame);
+      cancelAnimationFrame(tiltFrame);
+      cancelAnimationFrame(spinFrame);
     };
   }, []);
 
@@ -112,10 +161,6 @@ const Hero = () => {
         </div>
       </div>
 
-      <a className="hero-scroll" href="#about">
-        <span className="visually-hidden">Scroll to learn more</span>
-        <FaChevronDown aria-hidden="true" />
-      </a>
     </div>
   );
 };
