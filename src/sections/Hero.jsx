@@ -2,16 +2,15 @@
 // The top of the home page: event name, date, tagline, countdown and main buttons,
 // beside the astronaut ram. All text comes from EVENT in content/site.js.
 //
-// - The Register button turns on by itself once the registration form has a
-//   url in content/getInvolved.js.
+// - The Register button links to REGISTRATION_URL in content/site.js. While
+//   that is null the button is disabled and reads "Registration opening soon".
 // - Set HERO_CALLOUT in content/site.js to replace the countdown with a message
 //   (used after the event).
 
 import React, { useEffect, useRef } from 'react';
 import { FaArrowRight, FaChevronDown } from 'react-icons/fa';
 import Countdown from '../components/Countdown.jsx';
-import { EVENT, HERO_CALLOUT } from '../content/site.js';
-import { REGISTRATION_URL } from '../content/getInvolved.js';
+import { EVENT, HERO_CALLOUT, REGISTRATION_URL } from '../content/site.js';
 import { MINI_EVENT, MINI_EVENT_HASH } from '../content/miniEvent.js';
 import spaceRam from '../assets/space-ram.webp';
 import './Hero.css';

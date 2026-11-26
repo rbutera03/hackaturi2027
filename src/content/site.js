@@ -28,6 +28,27 @@ export const EVENT = {
 //   { text: 'Thanks for an amazing Hack@URI 2027!', linkLabel: 'See the projects', href: '#archive-2027' }
 export const HERO_CALLOUT = null;
 
+// ─── Registration ─────────────────────────────────────────────────────────────
+// Link to the participant registration form. It is the Register button at the
+// top of the home page (the hero) and on the landing page.
+// Set it to null to close registration: the hero button then reads
+// "Registration opening soon" and the landing page button is hidden.
+export const REGISTRATION_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSfeJeu8dA5-MtWaieSwGllXEsXKc2S-IW7hA5fPVlAKY6MDFg/viewform?usp=sharing&ouid=116225295309787974440';
+
+// A one-time popup plus a small floating card that nudge visitors to register.
+// They only ever appear when `enabled` is true AND REGISTRATION_URL is set.
+export const REGISTRATION_PROMPTS = {
+  enabled: false,
+  // Optional last day to register, with the UTC offset, e.g. '2027-02-20T23:59:59-05:00'.
+  // When set, the prompts show "N days left" and disappear after the deadline.
+  deadline: null,
+  popupTitle: 'Registration is open for Hack@URI 2027!',
+  popupBody: 'Grab your spot and join us for a weekend of building.',
+  floatingHeadline: 'Registration is open!',
+  cta: 'Register now',
+};
+
 // ─── Site visibility ──────────────────────────────────────────────────────────
 export const SITE_FLAGS = {
   // true  = visitors see only the landing page (organizers use the Preview button).
@@ -50,9 +71,9 @@ export const SECTIONS = [
   { id: 'about', label: 'About', eyebrow: 'Mission briefing', inNav: false },
   { id: 'why-join', label: 'Why Join', eyebrow: 'Reasons to launch', inNav: true },
   { id: 'tracks', label: 'Tracks', eyebrow: 'Official tracks', inNav: true },
-  { id: 'schedule', label: 'Schedule', eyebrow: 'Flight plan', inNav: true },
+  //{ id: 'schedule', label: 'Schedule', eyebrow: 'Flight plan', inNav: true },
   { id: 'sponsors', label: 'Sponsors', eyebrow: 'Mission control', inNav: true },
-  { id: 'get-involved', label: 'Get Involved', eyebrow: 'Join the crew', inNav: true },
+  //{ id: 'get-involved', label: 'Get Involved', eyebrow: 'Join the crew', inNav: true },
   { id: 'faq', label: 'FAQ', eyebrow: 'Ground control', inNav: true },
   { id: 'team', label: 'Team', eyebrow: 'Flight crew', inNav: true },
   { id: 'connect', label: 'Connect', eyebrow: 'Stay in orbit', inNav: false },
@@ -111,7 +132,7 @@ export const ABOUT = {
 // When the fall mini-event is switched on (content/miniEvent.js), the landing
 // page features it automatically above these links.
 export const LANDING = {
-  message: 'The full site is on its way. Tracks, registration, and the schedule are coming soon!',
+  message: 'The full site is almost ready for launch! Tracks and the schedule are coming soon!',
   links: [
     { label: 'Rapid Build 2026 Recap', href: '#archive-rapid-build-2026' },
     { label: 'Hack@URI 2026 Photos, Winners, and Projects', href: '#archive-2026' },

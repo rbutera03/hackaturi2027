@@ -3,14 +3,14 @@
 // card that floats in the corner until dismissed.
 //
 // Nothing to edit here. They are controlled by REGISTRATION_PROMPTS in
-// content/getInvolved.js and only appear when ALL of these are true:
+// content/site.js and only appear when ALL of these are true:
 //   - REGISTRATION_PROMPTS.enabled is true
-//   - the registration form has a url
+//   - REGISTRATION_URL is set
 //   - the deadline (if one is set) has not passed
 
 import React, { useEffect, useRef, useState } from 'react';
 import { FaArrowRight, FaTimes } from 'react-icons/fa';
-import { REGISTRATION_PROMPTS, REGISTRATION_URL } from '../content/getInvolved.js';
+import { REGISTRATION_PROMPTS, REGISTRATION_URL } from '../content/site.js';
 import './RegistrationPrompts.css';
 
 // Remembers that the popup was closed, for this browser session only.

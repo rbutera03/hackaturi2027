@@ -224,6 +224,7 @@
 }
 
 @media (max-width: 480px) {
+  .landing-register,
   .landing-links,
   .landing-links li,
   .landing-links .btn {

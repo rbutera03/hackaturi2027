@@ -24,13 +24,13 @@ To see your changes, run `npm run dev` and open the address it prints. While the
 
 ### Waiting on other teams
 
+- [x] **Registration link (Logistics).** Set as `REGISTRATION_URL` in `src/content/site.js`. It is the Register button in the hero and on the landing page; registration has no card in the Get Involved section.
 - [ ] **Form links (Logistics).** When each Google Form is approved, paste its link as the `url` in `src/content/getInvolved.js`. The card's button turns on by itself.
-  - [ ] Participant Registration (this also turns on the hero's Register button)
   - [ ] Judge Application
   - [ ] Mentor Application
   - [ ] Workshop Proposal
   - [ ] Sponsorship / Partnership Inquiries
-- [ ] **Registration popup (optional).** Once registration is open, set `REGISTRATION_PROMPTS.enabled` to `true` in `src/content/getInvolved.js` and add the `deadline`.
+- [ ] **Registration popup (optional).** Once registration is open, set `REGISTRATION_PROMPTS.enabled` to `true` in `src/content/site.js` and add the `deadline`.
 - [ ] **Confirmed sponsors (Sponsorship).** In `src/content/sponsors.js`, set `confirmed: true` only for organizations confirmed for 2027, and fix their `tier`. Add new ones by copying a line and putting the logo in `public/images/sponsors/`. Do the same for `DONORS`.
 - [ ] **Sponsorship packet (optional).** If there is a PDF or page to share, set `SPONSORSHIP.prospectusUrl` in `src/content/sponsors.js` and a button appears.
 - [ ] **Schedule (Logistics).** Replace the 2026 schedule and speakers in `src/content/schedule.js`, including the two `date` lines, then set `published: true`. Speaker photos go in `public/images/workshop-speakers/`.
@@ -86,7 +86,8 @@ All in `src/content/site.js` unless noted.
 
 ### 4. Reset everything that must be confirmed again
 
-- [ ] `src/content/getInvolved.js`: set every form `url` back to `null`, set `REGISTRATION_PROMPTS.enabled` to `false` and `deadline` to `null`, and update the year in the text.
+- [ ] `src/content/site.js`: set `REGISTRATION_URL` back to `null`, set `REGISTRATION_PROMPTS.enabled` to `false` and `deadline` to `null`, and update the year in the popup text.
+- [ ] `src/content/getInvolved.js`: set every form `url` back to `null`.
 - [ ] `src/content/sponsors.js`: set every sponsor and donor to `confirmed: false`, and update the year in `SPONSORS_COPY` and `SPONSORSHIP`.
 - [ ] `src/content/schedule.js`: set `published: false`.
 
@@ -153,7 +154,8 @@ Note: the schedule currently in the file is from Rapid Build 2026. Its "Project 
 | Tracks | `src/content/tracks.js` |
 | Why Join reasons and numbers | `src/content/whyJoin.js` |
 | Sponsors, donors, sponsorship pitch | `src/content/sponsors.js` |
-| Form links, registration popup | `src/content/getInvolved.js` |
+| Registration link, registration popup | `src/content/site.js` (`REGISTRATION_URL`, `REGISTRATION_PROMPTS`) |
+| Judge, mentor, workshop, and sponsor form links | `src/content/getInvolved.js` |
 | Schedule, speakers | `src/content/schedule.js` |
 | FAQ | `src/content/faq.js` |
 | Team | `src/content/team.js` |

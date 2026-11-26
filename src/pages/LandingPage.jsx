@@ -1,6 +1,7 @@
 // src/pages/LandingPage.jsx
 // The "coming soon" page visitors see while SITE_FLAGS.siteHidden is true
-// (content/site.js). It shows the event name, date and countdown, links to past
+// (content/site.js). It shows the event name, date and countdown, a Register
+// button while REGISTRATION_URL is set (content/site.js), links to past
 // events, and, when the fall mini-event is switched on (content/miniEvent.js),
 // a card featuring it.
 //
@@ -14,7 +15,7 @@ import React from 'react';
 import { FaArrowRight, FaCalendarAlt, FaMapMarkerAlt } from 'react-icons/fa';
 import Countdown from '../components/Countdown.jsx';
 import SocialLinks from '../components/SocialLinks.jsx';
-import { EVENT, LANDING } from '../content/site.js';
+import { EVENT, LANDING, REGISTRATION_URL } from '../content/site.js';
 import { MINI_EVENT, MINI_EVENT_HASH } from '../content/miniEvent.js';
 import spaceRam from '../assets/space-ram.webp';
 import './LandingPage.css';
@@ -51,7 +52,15 @@ const LandingPage = ({ onRevealSite }) => (
 
         <Countdown />
 
+        {/* Shown while REGISTRATION_URL is set (content/site.js). */}
+        {REGISTRATION_URL && (
+          <a className="btn btn--primary landing-register" href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer">
+            Register now! <FaArrowRight aria-hidden="true" />
+          </a>
+        )}
+
         <p className="landing-message">{LANDING.message}</p>
+      
 
         {/* Featured while the fall mini-event is switched on. */}
         {MINI_EVENT.enabled && (

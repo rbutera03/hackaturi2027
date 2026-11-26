@@ -5,7 +5,7 @@ This explains the changes made for the 2027 site (branch `space-theme-2027`). If
 ## In short
 
 - The site moved from the pirate theme to a space theme that matches the sponsorship site: animated starfield, astronaut ram, scroll animations, and hover effects.
-- Four new sections were added for the director's goals: Why Join, six Tracks, Sponsors/Partners/Donors with sponsorship information, and Get Involved with five form placeholders.
+- Four new sections were added for the director's goals: Why Join, six Tracks, Sponsors/Partners/Donors with sponsorship information, and Get Involved with form placeholders.
 - Everything that changes from year to year now lives in `src/content/`. Updating the site is mostly editing text in those files.
 - Past events keep the look they had when they ran. The Rapid Build page became a reusable "mini-event" page for the fall hackathon.
 - No new npm packages were added.
@@ -17,7 +17,7 @@ This explains the changes made for the 2027 site (branch `space-theme-2027`). If
 | 1. Six official tracks | A "Choose Your Mission" section with one card per track. Each card has its own colour, an animated planet icon, and a short tagline. Selecting a card opens a "mission brief" with a description and starter ideas. |
 | 2. Why Join Hack@URI? | Seven reason cards (the seventh, the welcoming community, is full width) and a strip of 2026 numbers. |
 | 3. Sponsors, Partners & Donors | Logos on light plates grouped by tier, donors by name, a "Sponsor Hack@URI 2027" block with four benefits, and a contact card (email, inquiry form, donate). Only organizations marked `confirmed: true` are shown; until one is, the section says the list is being confirmed. |
-| 4. Forms & Get Involved | Five cards: Participant Registration, Judge Application, Mentor Application, Workshop Proposal, Sponsorship & Partnership Inquiries. Each shows a disabled "Opening soon" button until its link is pasted in. |
+| 4. Forms & Get Involved | Four cards: Judge Application, Mentor Application, Workshop Proposal, Sponsorship & Partnership Inquiries. Each shows a disabled "Opening soon" button until its link is pasted in. Participant Registration is the Register button in the hero and on the landing page instead of a card (`REGISTRATION_URL` in `content/site.js`). |
 | 5. Galaxy design | Starfield with twinkling and shooting stars, planets, a rocket and a satellite in the background, a hero with the astronaut ram, orbiting planets and a countdown to March 6, 2027, scroll-in animations, hover effects, and a rebuilt phone menu. |
 
 Also changed:
@@ -36,11 +36,11 @@ src/
 ├── App.jsx            decides what is on screen (landing page, full site, overlay pages)
 ├── index.jsx          entry point
 ├── content/           EVERYTHING THAT CHANGES YEARLY (text, dates, links, people)
-│   ├── site.js          event name/date/venue, section order, contact, socials, MLH, flags
+│   ├── site.js          event name/date/venue, registration link, section order, contact, socials, MLH, flags
 │   ├── tracks.js        the six tracks
 │   ├── whyJoin.js       reasons and stats
 │   ├── sponsors.js      sponsors, donors, sponsorship pitch
-│   ├── getInvolved.js   form links, registration popup
+│   ├── getInvolved.js   judge, mentor, workshop and sponsor form links
 │   ├── schedule.js      schedule and speakers
 │   ├── faq.js           questions and answers
 │   ├── team.js          organizers
@@ -104,7 +104,7 @@ The old page drew its treasure trail by measuring the page with JavaScript. The 
 - **Sponsors:** only entries with `confirmed: true` render. The 2026 list was carried over with every entry set to `confirmed: false`.
 - **Forms:** a card is disabled while its `url` is `null`. Last year's form links were not reused.
 - **Schedule:** hidden behind `published: false`. Last year's schedule is still in the file as a template.
-- **Registration popup:** off until `enabled` is true and the registration form has a link.
+- **Registration popup:** off until `enabled` is true and `REGISTRATION_URL` is set.
 
 ### Pages that open on top of the site
 

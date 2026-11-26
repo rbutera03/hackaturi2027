@@ -80,7 +80,8 @@ The [checklist](docs/yearly-update-checklist.md) has a full "Where do I change..
 | Task | Where |
 | --- | --- |
 | Change the event date, venue, or countdown | `EVENT` in `src/content/site.js` |
-| Open a sign-up form | paste its link as the `url` in `src/content/getInvolved.js` |
+| Open or close registration | `REGISTRATION_URL` in `src/content/site.js` |
+| Open a judge, mentor, workshop, or sponsor form | paste its link as the `url` in `src/content/getInvolved.js` |
 | Show a confirmed sponsor | set `confirmed: true` in `src/content/sponsors.js` |
 | Publish the schedule | fill in `src/content/schedule.js`, then set `published: true` |
 | Make the full site public | set `SITE_FLAGS.siteHidden` to `false` in `src/content/site.js` |
