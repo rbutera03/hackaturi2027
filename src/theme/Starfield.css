@@ -239,9 +239,10 @@
 }
 
 .app:not(.app--landing) .space-decor__satellite {
-  right: max(12px, calc(var(--sky-slot) + 8px));
+  /* Keep it in the right gutter so it does not sit under Why Join copy. */
+  right: max(4px, calc(var(--sky-slot) - 88px));
   left: auto;
-  top: 23%;
+  top: 18%;
   rotate: -22deg;
 }
 

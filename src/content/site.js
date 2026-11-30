@@ -68,7 +68,7 @@ export const SITE_FLAGS = {
 //   eyebrow  small themed line above the section's title (optional)
 export const SECTIONS = [
   { id: 'home', label: 'Home', inNav: false },
-  { id: 'about', label: 'About', eyebrow: 'Mission briefing', inNav: false },
+  { id: 'about', label: 'About', eyebrow: 'Mission briefing', inNav: true },
   { id: 'why-join', label: 'Why Join', eyebrow: 'Reasons to launch', inNav: true },
   { id: 'tracks', label: 'Tracks', eyebrow: 'Official tracks', inNav: true },
   //{ id: 'schedule', label: 'Schedule', eyebrow: 'Flight plan', inNav: true },
