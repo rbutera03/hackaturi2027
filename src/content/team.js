@@ -51,7 +51,7 @@ export const TEAM_GROUPS = [
         github: '' 
       },
       {name: 'Aisha Alabede', 
-        avatar: '/images/team-photos/market/aisha.jpg', 
+        avatar: '/images/team-photos/market/aisha.jpeg', 
         role: '', 
         major: 'Data Science, Africana Studies ', 
         classYear: '2026', 
@@ -60,7 +60,7 @@ export const TEAM_GROUPS = [
         github: '' 
       },
       {name: 'John Cullinane', 
-        avatar: '/images/team-photos/market/john.jpg', 
+        avatar: '/images/team-photos/market/john.png', 
         role: '', 
         major: 'Computer Science', 
         classYear: '2027', 
@@ -93,7 +93,7 @@ export const TEAM_GROUPS = [
         github: 'https://github.com/rbutera03' 
       },
       {name: 'Jonathan Pizzo', 
-        avatar: '/images/team-photos/tech/jonathan.jpg', 
+        avatar: '/images/team-photos/tech/jon.jpeg', 
         role: '', 
         major: 'Computer Science', 
         classYear: '2028', 
@@ -126,7 +126,7 @@ export const TEAM_GROUPS = [
         github: 'https://github.com/mandrews12' 
       },
       {name: 'McKenzie Allen', 
-        avatar: '/images/team-photos/sponsor/mckenzie.jpg', 
+        avatar: '/images/team-photos/sponsor/mckenzie.jpeg', 
         role: '', 
         major: 'Data Science', 
         classYear: '2027', 
@@ -135,7 +135,7 @@ export const TEAM_GROUPS = [
         github: '' 
       },
       {name: 'Evan Aramayo', 
-        avatar: '/images/team-photos/sponsor/evan.jpg', 
+        avatar: '/images/team-photos/sponsor/evan.jpeg', 
         role: '', 
         major: 'Computer Science', 
         classYear: '2027', 
@@ -159,7 +159,7 @@ export const TEAM_GROUPS = [
         github: '' 
       },
       {name: 'Kate Ciulla', 
-        avatar: '/images/team-photos/logistic/kate.jpg', 
+        avatar: '/images/team-photos/logistic/kate.jpeg', 
         role: '', 
         major: 'Computer Science', 
         classYear: '2027', 
