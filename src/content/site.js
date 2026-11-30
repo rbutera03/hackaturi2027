@@ -53,7 +53,7 @@ export const REGISTRATION_PROMPTS = {
 export const SITE_FLAGS = {
   // true  = visitors see only the landing page (organizers use the Preview button).
   // false = the full site is public.
-  siteHidden: true,
+  siteHidden: false,
   // Code the Preview button asks for. This only keeps casual visitors out; it is
   // visible to anyone who reads the page source, so never treat it as a password.
   previewCode: 'hackaturi-secret',
@@ -73,7 +73,7 @@ export const SECTIONS = [
   { id: 'tracks', label: 'Tracks', eyebrow: 'Official tracks', inNav: true },
   //{ id: 'schedule', label: 'Schedule', eyebrow: 'Flight plan', inNav: true },
   { id: 'sponsors', label: 'Sponsors', eyebrow: 'Mission control', inNav: true },
-  //{ id: 'get-involved', label: 'Get Involved', eyebrow: 'Join the crew', inNav: true },
+  { id: 'get-involved', label: 'Get Involved', eyebrow: 'Join the crew', inNav: true },
   { id: 'faq', label: 'FAQ', eyebrow: 'Ground control', inNav: true },
   { id: 'team', label: 'Team', eyebrow: 'Flight crew', inNav: true },
   { id: 'connect', label: 'Connect', eyebrow: 'Stay in orbit', inNav: false },
