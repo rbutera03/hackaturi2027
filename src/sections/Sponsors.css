@@ -1,4 +1,4 @@
-/* Sponsors.css — sponsor logos, donors, and the "become a sponsor" block */
+/* Sponsors.css — constellation logo viewport, donors, and "become a sponsor" */
 
 /* ── "Announcing soon" card (shown until a sponsor is confirmed) ──────────── */
 
@@ -48,43 +48,130 @@
   }
 }
 
+/* ── Crawl viewport (fixed height; auto-crawl, wheel scrub on hover) ─────── */
+
+.sponsors-constellation {
+  position: relative;
+  /* Narrow field so page scroll is not stolen unless the pointer is over logos. */
+  width: min(100%, 840px);
+  /* ~3/4 of the previous clamp(740px, 90vh, 1040px). */
+  height: clamp(555px, 68vh, 780px);
+  margin: 0 auto;
+  overflow: hidden;
+  isolation: isolate;
+  outline: none;
+}
+
+.sponsors-constellation:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-focus);
+  border-radius: var(--radius-md);
+}
+
+/* Crawl rises into the fade — flat (no perspective) so logo plates stay rectangular. */
+.sponsors-crawl-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 14%,
+    #000 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 14%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+.sponsors-crawl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* Start below the top fade so the first line is not in the blur. */
+  top: clamp(52px, 14%, 100px);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  will-change: transform;
+}
+
+.sponsors-crawl-set {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 44px);
+  /* Extra bottom pad so the CTA clears the fade when fully scrolled down. */
+  padding-bottom: clamp(96px, 18%, 160px);
+}
+
 /* ── Logo tiers ───────────────────────────────────────────────────────────── */
 
 .sponsor-tier {
   --plate-width: 200px;
   --plate-height: 104px;
+  --plate-rim: rgba(0, 255, 255, 0.38);
+  --plate-glow: rgba(0, 255, 255, 0.16);
+  --plate-sheen: rgba(255, 255, 255, 0.22);
   text-align: center;
 }
 
 .sponsor-tier + .sponsor-tier {
-  margin-top: clamp(28px, 4vw, 44px);
+  margin-top: clamp(20px, 3vw, 32px);
 }
 
 .sponsor-tier--lead {
   --plate-width: 360px;
   --plate-height: 170px;
+  --plate-rim: rgba(255, 244, 163, 0.55);
+  --plate-glow: rgba(255, 229, 102, 0.22);
+  --plate-sheen: rgba(255, 244, 163, 0.28);
 }
 
 .sponsor-tier--gold {
   --plate-width: 250px;
   --plate-height: 128px;
+  --plate-rim: rgba(255, 229, 102, 0.5);
+  --plate-glow: rgba(255, 229, 102, 0.2);
+  --plate-sheen: rgba(255, 244, 163, 0.24);
 }
 
-.sponsor-tier--bronze,
+.sponsor-tier--silver {
+  --plate-rim: rgba(215, 222, 252, 0.45);
+  --plate-glow: rgba(61, 133, 255, 0.2);
+  --plate-sheen: rgba(215, 222, 252, 0.2);
+}
+
+.sponsor-tier--bronze {
+  --plate-width: 168px;
+  --plate-height: 90px;
+  --plate-rim: rgba(255, 176, 96, 0.48);
+  --plate-glow: rgba(255, 140, 64, 0.18);
+  --plate-sheen: rgba(255, 200, 140, 0.2);
+}
+
 .sponsor-tier--partner {
   --plate-width: 168px;
   --plate-height: 90px;
+  --plate-rim: rgba(110, 243, 177, 0.45);
+  --plate-glow: rgba(110, 243, 177, 0.16);
+  --plate-sheen: rgba(180, 255, 220, 0.2);
 }
 
 .sponsor-tier-label {
   display: inline-block;
-  margin-bottom: 18px;
-  padding: 4px 18px;
+  margin-bottom: 14px;
+  padding: 4px 16px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  background: var(--color-surface-soft);
+  background: rgba(7, 10, 46, 0.55);
   font-family: var(--font-accent);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -96,39 +183,108 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 2vw, 20px);
+  gap: clamp(12px, 2vw, 18px);
 }
 
-/* Logos are designed for light backgrounds, so each sits on a light plate. */
+/* Mission-patch plates: beveled glass with tier-tinted rims. Logos stay undistorted. */
 .sponsor-plate {
   --plate-pad-y: 14px;
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   width: min(var(--plate-width), 82vw);
   height: var(--plate-height);
   padding: var(--plate-pad-y) 18px;
-  border-radius: var(--radius-md);
-  background: var(--color-logo-plate);
-  box-shadow: var(--shadow-card);
+  border: 1px solid color-mix(in srgb, var(--plate-rim) 70%, transparent);
+  border-radius: 18px;
+  /* Soft viewport chamfer — reads like a HUD / mission badge. */
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+  /* Light mist for logo contrast — softer than a white card, less gloss than before. */
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--plate-sheen) 35%, transparent), transparent 38%),
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18) 70%, transparent),
+    radial-gradient(circle at 50% 110%, var(--plate-glow), transparent 55%),
+    rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--plate-rim) 35%, transparent),
+    0 0 28px var(--plate-glow),
+    inset 0 1px 0 color-mix(in srgb, var(--plate-sheen) 40%, transparent),
+    inset 0 -14px 22px rgba(7, 10, 46, 0.08);
   transition:
     transform var(--duration-base) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out);
+    box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    filter var(--duration-base) var(--ease-out);
+}
+
+/* Corner ticks */
+.sponsor-plate::before,
+.sponsor-plate::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border: 1.5px solid var(--plate-rim);
+  opacity: 0.85;
+}
+
+.sponsor-plate::before {
+  top: 11px;
+  left: 11px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.sponsor-plate::after {
+  right: 11px;
+  bottom: 11px;
+  border-left: none;
+  border-top: none;
 }
 
 a.sponsor-plate:hover,
 a.sponsor-plate:focus-visible {
-  transform: translateY(-4px) scale(1.03);
-  box-shadow: var(--shadow-card-hover), var(--shadow-glow);
+  /* Translate only — never scale/stretch sponsor marks (brand guideline safe). */
+  transform: translateY(-5px);
+  border-color: var(--plate-rim);
+  box-shadow:
+    0 0 0 1px var(--plate-rim),
+    0 0 36px var(--plate-glow),
+    0 14px 30px rgba(7, 10, 46, 0.4),
+    inset 0 1px 0 color-mix(in srgb, var(--plate-sheen) 70%, transparent);
 }
 
 /* Any logo shape is scaled down to fit inside the plate. */
 .sponsor-plate img {
+  position: relative;
+  z-index: 1;
   width: auto;
   height: auto;
   max-width: 100%;
   max-height: calc(var(--plate-height) - var(--plate-pad-y) * 2);
   object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.sponsor-plate:hover,
+  a.sponsor-plate:focus-visible {
+    transform: none;
+  }
 }
 
 .donor-list {
@@ -150,9 +306,23 @@ a.sponsor-plate:focus-visible {
 /* ── Become a sponsor ─────────────────────────────────────────────────────── */
 
 .sponsor-us {
-  margin-top: clamp(48px, 7vw, 84px);
+  margin-top: clamp(12px, 2vw, 24px);
   /* Linked to from the Get Involved section. */
   scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.sponsors-crawl-set .sponsor-us {
+  margin-top: clamp(8px, 1.5vw, 16px);
+}
+
+.sponsors-crawl-set .sponsor-contact {
+  grid-template-columns: 1fr;
+  text-align: center;
+}
+
+.sponsors-crawl-set .sponsor-contact-actions {
+  align-items: center;
+  max-width: none;
 }
 
 .sponsor-us-heading {
@@ -187,10 +357,14 @@ a.sponsor-plate:focus-visible {
 
 .sponsor-contact {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 20px 32px;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 16px;
   margin-top: clamp(20px, 3vw, 32px);
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
 }
 
 .sponsor-contact h4 {
@@ -201,19 +375,26 @@ a.sponsor-plate:focus-visible {
 
 .sponsor-contact-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   gap: 12px;
+  width: 100%;
   max-width: 560px;
+}
+
+.sponsor-contact-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.sponsor-contact-email {
+  align-self: center;
 }
 
 .sponsor-contact-actions .btn {
   overflow-wrap: anywhere;
-}
-
-@media (max-width: 900px) {
-  .sponsor-contact {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 640px) {
@@ -221,7 +402,43 @@ a.sponsor-plate:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .sponsor-contact-actions {
+  .sponsor-contact-actions-row {
     flex-direction: column;
+    width: 100%;
   }
+
+  .sponsor-contact-actions-row .btn {
+    width: 100%;
+  }
+
+  .sponsors-constellation {
+    height: clamp(435px, 64vh, 675px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsors-empty-orbit {
+    animation: none;
+  }
+
+  .sponsors-crawl-stage {
+    position: relative;
+    height: 100%;
+    mask-image: none;
+    -webkit-mask-image: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sponsors-crawl {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 100%;
+    padding: clamp(18px, 2.5vw, 28px) clamp(14px, 2vw, 24px);
+    transform: none !important;
+  }
+
 }
