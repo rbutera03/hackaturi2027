@@ -34,7 +34,7 @@ export const HERO_CALLOUT = null;
 // Set it to null to close registration: the hero button then reads
 // "Registration opening soon" and the landing page button is hidden.
 export const REGISTRATION_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSfeJeu8dA5-MtWaieSwGllXEsXKc2S-IW7hA5fPVlAKY6MDFg/viewform?usp=sharing&ouid=116225295309787974440';
+  'https://forms.gle/Asmhr7kEgZdgbnwj7';
 
 // A one-time popup plus a small floating card that nudge visitors to register.
 // They only ever appear when `enabled` is true AND REGISTRATION_URL is set.
