@@ -192,7 +192,7 @@ export const TEAM_GROUPS = [
         github: '' 
       },
       {name: 'Malcolm Thorp', 
-        avatar: '/images/team-photos/participant/malcolm.jpg', 
+        avatar: '/images/team-photos/participant/malcolm.png', 
         role: '', 
         major: 'Computer Science B.S., Political Science', 
         classYear: '2027', 
