@@ -122,7 +122,7 @@ const Hero = () => {
         <div className="hero-actions">
           {REGISTRATION_URL ? (
             <a className="btn btn--primary" href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer">
-              Register now <FaArrowRight aria-hidden="true" />
+              Register now! <FaArrowRight aria-hidden="true" />
             </a>
           ) : (
             <button type="button" className="btn" disabled>

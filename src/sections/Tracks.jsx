@@ -1,10 +1,9 @@
 // src/sections/Tracks.jsx
-// The hackathon tracks, shown as a grid of "planet" cards. Selecting a card
-// opens its mission brief (description and example project ideas).
-// The tracks themselves are in content/tracks.js.
+// Mission-control console: a channel rail beside a shared briefing panel.
+// Track copy lives in content/tracks.js.
 
-import React, { useState } from 'react';
-import { FaAtom, FaBrain, FaChevronDown, FaCoins, FaGamepad, FaGlobeAmericas, FaRocket } from 'react-icons/fa';
+import React, { useId, useState } from 'react';
+import { FaAtom, FaBrain, FaCoins, FaGamepad, FaGlobeAmericas, FaRocket } from 'react-icons/fa';
 import Reveal from '../components/Reveal.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { TRACKS, TRACKS_INTRO } from '../content/tracks.js';
@@ -20,71 +19,106 @@ const TRACK_ICONS = {
   rocket: FaRocket,
 };
 
-const Tracks = ({ eyebrow }) => {
-  // Ids of the cards whose mission brief is open (several can be open at once).
-  const [openIds, setOpenIds] = useState([]);
+const channelId = (index) => String(index + 1).padStart(2, '0');
 
-  const toggle = (id) =>
-    setOpenIds((ids) => (ids.includes(id) ? ids.filter((openId) => openId !== id) : [...ids, id]));
+const Tracks = ({ eyebrow }) => {
+  const [activeId, setActiveId] = useState(TRACKS[0]?.id ?? null);
+  const panelId = useId();
+  const activeIndex = Math.max(
+    0,
+    TRACKS.findIndex((track) => track.id === activeId)
+  );
+  const activeTrack = TRACKS[activeIndex] ?? TRACKS[0];
+  const ActiveIcon = TRACK_ICONS[activeTrack?.icon] ?? FaRocket;
 
   return (
     <>
       <SectionHeading eyebrow={eyebrow} title={TRACKS_INTRO.title} lead={TRACKS_INTRO.lead} />
 
-      <ul className="tracks-grid">
-        {TRACKS.map((track, index) => {
-          const Icon = TRACK_ICONS[track.icon] ?? FaRocket;
-          const isOpen = openIds.includes(track.id);
-          const briefId = `track-brief-${track.id}`;
-          return (
-            <Reveal
-              as="li"
-              key={track.id}
-              className={`card track-card${isOpen ? ' is-open' : ''}`}
-              style={{ '--track-accent': `var(--accent-${track.accent})` }}
-              delay={(index % 3) * 90}
-            >
-              <span className={`track-planet track-planet--${track.motion}`} aria-hidden="true">
-                <span className="track-planet-body">
-                  <Icon />
-                </span>
+      <Reveal className="tracks-console">
+        <div className="tracks-rail">
+          <p className="tracks-rail-label" aria-hidden="true">
+            <span>Channel bank</span>
+            <span>{TRACKS.length} online</span>
+          </p>
+          <div className="tracks-selector" role="group" aria-label="Hackathon tracks">
+            {TRACKS.map((track, index) => {
+              const Icon = TRACK_ICONS[track.icon] ?? FaRocket;
+              const isActive = track.id === activeTrack?.id;
+              return (
+                <button
+                  key={track.id}
+                  type="button"
+                  className={`track-select${isActive ? ' is-active' : ''}`}
+                  style={{ '--track-accent': `var(--accent-${track.accent})` }}
+                  aria-pressed={isActive}
+                  aria-controls={panelId}
+                  onClick={() => setActiveId(track.id)}
+                >
+                  <span className="track-select-channel" aria-hidden="true">
+                    {channelId(index)}
+                  </span>
+                  <span className={`track-planet track-planet--${track.motion}`} aria-hidden="true">
+                    <span className="track-planet-body">
+                      <Icon />
+                    </span>
+                  </span>
+                  <span className="track-select-label">{track.shortName}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {activeTrack && (
+          <article
+            id={panelId}
+            className="tracks-panel"
+            style={{ '--track-accent': `var(--accent-${activeTrack.accent})` }}
+            key={activeTrack.id}
+            aria-live="polite"
+          >
+            <header className="tracks-panel-meta">
+              <span>Mission brief // CH-{channelId(activeIndex)}</span>
+              <span className="tracks-panel-status">
+                <span className="tracks-panel-status-dot" aria-hidden="true" />
+                Signal locked
               </span>
+            </header>
 
-              <h3 className="track-name">{track.name}</h3>
-              <p className="track-tagline">{track.tagline}</p>
+            <div className="tracks-panel-body">
+              <div className="tracks-panel-copy">
+                <h3 className="track-name">{activeTrack.name}</h3>
+                <p className="track-tagline">{activeTrack.tagline}</p>
+                <p className="tracks-panel-description">{activeTrack.description}</p>
 
-              {/* The button's hit area is stretched over the whole card in Tracks.css. */}
-              <button
-                type="button"
-                className="track-toggle"
-                aria-expanded={isOpen}
-                aria-controls={briefId}
-                onClick={() => toggle(track.id)}
-              >
-                {isOpen ? 'Close mission brief' : 'Open mission brief'}
-                <span className="visually-hidden">: {track.name}</span>
-                <FaChevronDown className="track-chevron" aria-hidden="true" />
-              </button>
+                {activeTrack.focus?.length > 0 && (
+                  <div className="track-focus-block">
+                    <p className="track-focus-label" aria-hidden="true">
+                      Focus vectors
+                    </p>
+                    <ul className="track-focus">
+                      {activeTrack.focus.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
 
-              <div id={briefId} className="track-brief">
-                <div className="track-brief-inner">
-                  <p>{track.description}</p>
-                  {track.ideas?.length > 0 && (
-                    <>
-                      <h4>Ideas to get you started</h4>
-                      <ul className="track-ideas">
-                        {track.ideas.map((idea) => (
-                          <li key={idea}>{idea}</li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
+              <div className="tracks-panel-art" aria-hidden="true">
+                <div className="tracks-reticle">
+                  <span className={`track-planet track-planet--${activeTrack.motion}`}>
+                    <span className="track-planet-body">
+                      <ActiveIcon />
+                    </span>
+                  </span>
                 </div>
               </div>
-            </Reveal>
-          );
-        })}
-      </ul>
+            </div>
+          </article>
+        )}
+      </Reveal>
     </>
   );
 };

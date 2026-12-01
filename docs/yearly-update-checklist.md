@@ -16,7 +16,7 @@ To see your changes, run `npm run dev` and open the address it prints. While the
 ### Needs a decision or sign-off from the director
 
 - [ ] **Event hours.** The countdown assumes last year's hours: start 8:00 AM Saturday, March 6, and submissions due 9:00 AM Sunday, March 7 (Eastern). Confirm or fix `start` and `submissionsDue` in `src/content/site.js`.
-- [ ] **Track descriptions.** The tagline, description, and starter ideas for each of the six tracks are drafts. Review `src/content/tracks.js`.
+- [x] **Track descriptions.** Official director copy is in `src/content/tracks.js` (description + focus chips). Taglines are short hooks distilled from that copy — tweak if needed.
 - [ ] **Why Join descriptions.** The seven headings are the director's; the sentence under each is a draft. Review `src/content/whyJoin.js`.
 - [ ] **Hero tagline and description.** "Launch your ideas into orbit." and the paragraph under it are drafts. Review `EVENT.tagline` and `EVENT.description` in `src/content/site.js`.
 - [ ] **Sponsorship text.** The four benefits and the contact wording are drafts based on the sponsorship site. Review `SPONSORSHIP` in `src/content/sponsors.js`.
@@ -93,7 +93,7 @@ All in `src/content/site.js` unless noted.
 
 ### 5. Update the content
 
-- [ ] Tracks: `src/content/tracks.js`. Add, remove, or reorder entries and the section follows (cards are laid out three per row on desktop). If the number of tracks changes, also update "Six tracks" in `TRACKS_INTRO`.
+- [ ] Tracks: `src/content/tracks.js`. Add, remove, or reorder entries and the section follows (compact selectors + one shared briefing panel). Each track needs `focus` chips drawn from its description. If the number of tracks changes, also update "Six tracks" in `TRACKS_INTRO`.
 - [ ] Why Join and stats: `src/content/whyJoin.js`.
 - [ ] FAQ: `src/content/faq.js`.
 - [ ] Team: `src/content/team.js` and `public/images/team-photos/`.
@@ -103,7 +103,7 @@ All in `src/content/site.js` unless noted.
 
 - [ ] Freeze the old look for the archive first (step 1).
 - [ ] Change the palette at the top of `src/theme/tokens.css`. Components only use the role tokens below it, so most of the site follows.
-- [ ] Update the themed labels: the `eyebrow` lines in `SECTIONS` (`src/content/site.js`), the track card wording in `src/content/tracks.js`, and the trail labels in `src/content/miniEvent.js`.
+- [ ] Update the themed labels: the `eyebrow` lines in `SECTIONS` (`src/content/site.js`), the track console wording in `src/content/tracks.js`, and the trail labels in `src/content/miniEvent.js`.
 - [ ] Replace the mascot images in `src/assets/` and the favicons in `public/`.
 - [ ] The starfield is `src/theme/Starfield.jsx`. The planets and the rocket are `src/theme/SpaceDecor.jsx` (positions in `Starfield.css`). Remove `<Starfield />` from `src/App.jsx` if the new theme does not want the sky.
 - [ ] Update `theme-color` in `index.html` and the colours in `public/site.webmanifest` to match the new background.

@@ -1,161 +1,394 @@
 /* ==========================================================================
-   Tracks.css — the track "planet" cards.
+   Tracks.css — track console (rail + briefing pane).
 
-   Each card gets its colour from --track-accent (set in Tracks.jsx from the
-   track's `accent`), and its planet animation from the track's `motion`:
-   .track-planet--pulse, --atom, --orbit, --spin, --bounce, --launch.
-   To add a new motion, add a .track-planet--<name> block at the bottom.
+   Desktop: track rail beside a briefing pane (copy | reticle).
+   Colour comes from --track-accent. Planet motions: --pulse, --atom, --orbit,
+   --spin, --bounce, --launch.
    ========================================================================== */
 
-.tracks-grid {
+.tracks-console {
+  --tracks-mono: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', Menlo, Consolas, monospace;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  /* Cards keep their own height, so opening one does not stretch its neighbours. */
-  align-items: start;
-  gap: clamp(16px, 2.2vw, 26px);
+  grid-template-columns: minmax(168px, 220px) minmax(0, 1fr);
+  gap: clamp(14px, 2.2vw, 22px);
+  align-items: stretch;
 }
 
-/* ── Card ─────────────────────────────────────────────────────────────────── */
+.tracks-rail,
+.tracks-panel {
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
 
-.track-card {
+/* Soft HUD corner ticks — present, but not as sharp as the full console look */
+.tracks-rail::before,
+.tracks-rail::after,
+.tracks-panel::before,
+.tracks-panel::after {
+  content: '';
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  border-style: solid;
+  opacity: 0.55;
+  z-index: 2;
+}
+
+.tracks-rail::before,
+.tracks-panel::before {
+  top: 6px;
+  left: 6px;
+  border-width: 2px 0 0 2px;
+}
+
+.tracks-rail::after,
+.tracks-panel::after {
+  top: 6px;
+  right: 6px;
+  border-width: 2px 2px 0 0;
+}
+
+.tracks-rail {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  padding: 14px 12px 12px;
+}
+
+.tracks-rail::before,
+.tracks-rail::after {
+  border-color: var(--color-accent);
+}
+
+.tracks-rail-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 4px 2px;
+  color: var(--color-text-muted);
+  font-family: var(--tracks-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tracks-selector {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  align-content: start;
+}
+
+.track-select {
   --track-accent: var(--color-accent);
   position: relative;
   display: grid;
-  justify-items: center;
-  gap: 10px;
-  text-align: center;
-  border-color: color-mix(in srgb, var(--track-accent) 45%, transparent);
-  transition:
-    transform var(--duration-base) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out),
-    border-color var(--duration-base) ease;
-}
-
-.track-card:hover,
-.track-card:focus-within,
-.track-card.is-open {
-  border-color: var(--track-accent);
-  box-shadow:
-    var(--shadow-card-hover),
-    0 0 28px color-mix(in srgb, var(--track-accent) 38%, transparent);
-}
-
-.track-card:hover,
-.track-card:focus-within {
-  transform: translateY(-6px);
-}
-
-.track-name {
-  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
-  font-weight: 800;
-}
-
-.track-tagline {
-  color: var(--color-text);
-}
-
-/* The button's ::after covers the card, so a click or tap anywhere toggles it. */
-.track-toggle {
-  display: inline-flex;
+  grid-template-columns: auto auto 1fr;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  margin-top: 4px;
-  color: var(--track-accent);
-  font-family: var(--font-accent);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  padding: 8px 12px 8px 14px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--space-ink) 28%, var(--color-surface-soft));
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) ease,
+    background var(--duration-base) ease,
+    box-shadow var(--duration-base) var(--ease-out);
 }
 
-.track-toggle::after {
+.track-select::before {
   content: '';
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  top: 9px;
+  bottom: 9px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: color-mix(in srgb, var(--color-heading) 16%, transparent);
+  transition:
+    background var(--duration-base) ease,
+    box-shadow var(--duration-base) ease;
 }
 
-/* The focus ring is drawn around the whole card rather than the small label. */
-.track-toggle:focus-visible {
-  outline: none;
+.track-select:hover,
+.track-select:focus-visible {
+  transform: translateX(3px);
+  border-color: color-mix(in srgb, var(--track-accent) 50%, transparent);
+  background: color-mix(in srgb, var(--track-accent) 12%, var(--color-surface-soft));
 }
 
-.track-toggle:focus-visible::after {
+.track-select:focus-visible {
   outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
-  border-radius: var(--radius-lg);
+  outline-offset: 2px;
 }
 
-.track-chevron {
-  font-size: 0.8em;
-  transition: transform var(--duration-base) var(--ease-out);
+.track-select.is-active {
+  border-color: color-mix(in srgb, var(--track-accent) 60%, transparent);
+  background: color-mix(in srgb, var(--track-accent) 16%, var(--color-surface-soft));
+  box-shadow:
+    inset 0 0 16px color-mix(in srgb, var(--track-accent) 10%, transparent),
+    0 0 22px color-mix(in srgb, var(--track-accent) 24%, transparent);
 }
 
-.track-card.is-open .track-chevron {
-  transform: rotate(180deg);
+.track-select.is-active::before {
+  background: var(--track-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--track-accent) 60%, transparent);
 }
 
-/* ── Mission brief (expands inside the card) ──────────────────────────────── */
-
-.track-brief {
-  display: grid;
-  grid-template-rows: 0fr;
-  width: 100%;
-  transition: grid-template-rows 0.45s var(--ease-out);
-}
-
-.track-card.is-open .track-brief {
-  grid-template-rows: 1fr;
-}
-
-.track-brief-inner {
-  /* Sits above the stretched button so the text can be selected. */
-  position: relative;
-  z-index: 1;
-  min-height: 0;
-  overflow: hidden;
-  visibility: hidden;
-  text-align: left;
-  transition: visibility 0s 0.45s;
-}
-
-.track-card.is-open .track-brief-inner {
-  visibility: visible;
-  transition-delay: 0s;
-}
-
-.track-brief-inner > p {
-  padding-top: 14px;
-  border-top: 1px solid color-mix(in srgb, var(--track-accent) 35%, transparent);
-}
-
-.track-brief-inner h4 {
-  margin: 14px 0 8px;
-  font-family: var(--font-accent);
-  font-size: 0.8rem;
+.track-select-channel {
+  min-width: 1.4em;
+  color: var(--color-text-muted);
+  font-family: var(--tracks-mono);
+  font-size: 0.68rem;
   font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.track-select.is-active .track-select-channel {
+  color: var(--track-accent);
+}
+
+.track-select-label {
+  font-family: var(--font-accent);
+  font-size: clamp(0.7rem, 1.1vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-heading);
+}
+
+.track-select.is-active .track-select-label {
+  color: var(--track-accent);
+}
+
+/* ── Briefing pane ────────────────────────────────────────────────────────── */
+
+.tracks-panel {
+  --track-accent: var(--color-accent);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-color: color-mix(in srgb, var(--track-accent) 45%, var(--color-border));
+  background:
+    radial-gradient(
+      ellipse at 88% 20%,
+      color-mix(in srgb, var(--track-accent) 18%, transparent),
+      transparent 55%
+    ),
+    var(--color-surface);
+  box-shadow:
+    var(--shadow-card),
+    0 0 28px color-mix(in srgb, var(--track-accent) 18%, transparent);
+  animation: tracks-panel-in 0.35s var(--ease-out) both;
+}
+
+.tracks-panel::before,
+.tracks-panel::after {
+  border-color: var(--track-accent);
+}
+
+.tracks-panel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 11px 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--track-accent) 26%, var(--color-border-soft));
+  color: var(--color-text-muted);
+  font-family: var(--tracks-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--space-ink) 22%, var(--color-surface-soft));
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.tracks-panel-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--track-accent);
+}
+
+.tracks-panel-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--track-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--track-accent) 70%, transparent);
+  animation: tracks-status-pulse 1.8s ease-in-out infinite;
+}
+
+.tracks-panel-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(18px, 3vw, 32px);
+  align-items: center;
+  padding: clamp(18px, 2.8vw, 28px);
+}
+
+.tracks-panel-body::before,
+.tracks-panel-body::after {
+  content: '';
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  border-color: var(--track-accent);
+  border-style: solid;
+  opacity: 0.45;
+}
+
+.tracks-panel-body::before {
+  bottom: 10px;
+  left: 10px;
+  border-width: 0 0 2px 2px;
+}
+
+.tracks-panel-body::after {
+  right: 10px;
+  bottom: 10px;
+  border-width: 0 2px 2px 0;
+}
+
+.tracks-panel-copy {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+
+.track-name {
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.track-tagline {
+  color: var(--track-accent);
+  font-family: var(--tracks-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.tracks-panel-description {
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.4vw, 1.08rem);
+  line-height: 1.55;
+}
+
+.track-focus-block {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.track-focus-label {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--tracks-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--track-accent);
 }
 
-.track-ideas {
+.track-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.track-focus li {
+  padding: 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--track-accent) 42%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--track-accent) 12%, transparent);
+  color: var(--color-heading);
+  font-family: var(--tracks-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.tracks-panel-art {
   display: grid;
-  gap: 6px;
+  place-items: center;
 }
 
-.track-ideas li {
+.tracks-reticle {
   position: relative;
-  padding-left: 22px;
-  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+  width: 168px;
+  height: 168px;
+  border: 1px dashed color-mix(in srgb, var(--track-accent) 38%, transparent);
+  border-radius: 50%;
 }
 
-.track-ideas li::before {
-  content: '\2726';
+/* Planet sits above both crosshair lines (::after would otherwise paint on top). */
+.tracks-reticle .track-planet {
+  z-index: 1;
+}
+
+.tracks-reticle::before,
+.tracks-reticle::after {
+  content: '';
   position: absolute;
-  left: 0;
-  color: var(--track-accent);
+  z-index: 0;
+  background: color-mix(in srgb, var(--track-accent) 48%, transparent);
+  pointer-events: none;
+}
+
+.tracks-reticle::before {
+  top: 50%;
+  left: -6px;
+  right: -6px;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.tracks-reticle::after {
+  top: -6px;
+  bottom: -6px;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+@keyframes tracks-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tracks-status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 
 /* ── Planet ───────────────────────────────────────────────────────────────── */
@@ -164,9 +397,13 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 112px;
-  height: 112px;
-  margin-bottom: 4px;
+  width: 44px;
+  height: 44px;
+}
+
+.tracks-panel-art .track-planet {
+  width: 124px;
+  height: 124px;
 }
 
 .track-planet-body {
@@ -174,8 +411,8 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 78px;
-  height: 78px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: radial-gradient(
     circle at 32% 28%,
@@ -183,15 +420,23 @@
     var(--track-accent) 52%,
     color-mix(in srgb, var(--track-accent) 50%, #05072b)
   );
-  box-shadow: 0 0 26px color-mix(in srgb, var(--track-accent) 55%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--track-accent) 55%, transparent);
   color: var(--color-on-accent);
-  font-size: 2rem;
+  font-size: 0.9rem;
   transition: transform var(--duration-base) var(--ease-out);
 }
 
-.track-card:hover .track-planet-body,
-.track-card:focus-within .track-planet-body {
-  transform: scale(1.1);
+.tracks-panel-art .track-planet-body {
+  width: 84px;
+  height: 84px;
+  font-size: 2.1rem;
+  box-shadow: 0 0 28px color-mix(in srgb, var(--track-accent) 55%, transparent);
+}
+
+.track-select:hover .track-planet-body,
+.track-select:focus-visible .track-planet-body,
+.track-select.is-active .track-planet-body {
+  transform: scale(1.08);
 }
 
 .track-planet::before,
@@ -204,7 +449,7 @@
 /* pulse — signal rings radiate from the planet (AI) */
 .track-planet--pulse::before,
 .track-planet--pulse::after {
-  inset: 17px;
+  inset: 6px;
   border: 2px solid var(--track-accent);
   border-radius: 50%;
   animation: track-pulse 2.8s ease-out infinite;
@@ -212,6 +457,11 @@
 
 .track-planet--pulse::after {
   animation-delay: 1.4s;
+}
+
+.tracks-panel-art .track-planet--pulse::before,
+.tracks-panel-art .track-planet--pulse::after {
+  inset: 16px;
 }
 
 @keyframes track-pulse {
@@ -228,7 +478,7 @@
 /* atom — two electron orbits (Quantum) */
 .track-planet--atom::before,
 .track-planet--atom::after {
-  inset: 2px 28px;
+  inset: 2px 10px;
   border: 2px solid color-mix(in srgb, var(--track-accent) 75%, transparent);
   border-radius: 50%;
   animation: track-atom-a 7s linear infinite;
@@ -236,6 +486,11 @@
 
 .track-planet--atom::after {
   animation-name: track-atom-b;
+}
+
+.tracks-panel-art .track-planet--atom::before,
+.tracks-panel-art .track-planet--atom::after {
+  inset: 4px 30px;
 }
 
 @keyframes track-atom-a {
@@ -258,29 +513,42 @@
 
 /* orbit — a coin-sized moon circles the planet (FinTech) */
 .track-planet--orbit::before {
-  inset: 4px;
+  inset: 2px;
   border: 1px dashed color-mix(in srgb, var(--track-accent) 55%, transparent);
   border-radius: 50%;
 }
 
 .track-planet--orbit::after {
-  top: -3px;
-  left: calc(50% - 7px);
-  width: 14px;
-  height: 14px;
+  top: -2px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--color-heading);
   box-shadow: 0 0 10px var(--track-accent);
-  transform-origin: 7px 59px; /* centre of the 112px planet box */
+  transform-origin: 4px 24px;
   animation: track-spin 5s linear infinite;
+}
+
+.tracks-panel-art .track-planet--orbit::after {
+  top: -4px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  transform-origin: 7px 66px;
 }
 
 /* spin — the globe turns inside a tilted ring (Global Impact) */
 .track-planet--spin::before {
-  inset: 38px -2px;
-  border: 3px solid color-mix(in srgb, var(--track-accent) 70%, transparent);
+  inset: 15px -2px;
+  border: 2px solid color-mix(in srgb, var(--track-accent) 70%, transparent);
   border-radius: 50%;
   transform: rotate(-18deg);
+}
+
+.tracks-panel-art .track-planet--spin::before {
+  inset: 42px -4px;
+  border-width: 3px;
 }
 
 .track-planet--spin svg {
@@ -293,22 +561,28 @@
 }
 
 .track-planet--bounce::before {
-  left: 30px;
-  right: 30px;
-  bottom: 2px;
-  height: 8px;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 5px;
   border-radius: 50%;
   background: rgba(3, 5, 30, 0.55);
   animation: track-bounce-shadow 1.6s cubic-bezier(0.3, 0, 0.3, 1) infinite;
 }
 
+.tracks-panel-art .track-planet--bounce::before {
+  left: 24px;
+  right: 24px;
+  height: 8px;
+}
+
 @keyframes track-bounce {
   0%,
   100% {
-    transform: translateY(6px) scale(1.06, 0.94);
+    transform: translateY(4px) scale(1.06, 0.94);
   }
   45% {
-    transform: translateY(-10px) scale(0.97, 1.04);
+    transform: translateY(-7px) scale(0.97, 1.04);
   }
 }
 
@@ -320,7 +594,7 @@
   }
   45% {
     opacity: 0.4;
-    transform: translateY(16px) scaleX(0.6);
+    transform: translateY(10px) scaleX(0.6);
   }
 }
 
@@ -330,30 +604,37 @@
 }
 
 .track-planet--launch::after {
-  left: 22px;
-  bottom: 22px;
-  width: 12px;
-  height: 12px;
+  left: 8px;
+  bottom: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--space-yellow);
   filter: blur(3px);
   animation: track-exhaust 3.2s ease-in-out infinite;
 }
 
+.tracks-panel-art .track-planet--launch::after {
+  left: 24px;
+  bottom: 24px;
+  width: 12px;
+  height: 12px;
+}
+
 @keyframes track-launch {
   0%,
   100% {
-    transform: translate(-3px, 3px);
+    transform: translate(-2px, 2px);
   }
   10%,
   30% {
-    transform: translate(-4px, 4px) rotate(-3deg);
+    transform: translate(-3px, 3px) rotate(-3deg);
   }
   20% {
-    transform: translate(-2px, 4px) rotate(3deg);
+    transform: translate(-1px, 3px) rotate(3deg);
   }
   60% {
-    transform: translate(7px, -7px);
+    transform: translate(5px, -5px);
   }
 }
 
@@ -370,7 +651,7 @@
   }
   75% {
     opacity: 0;
-    transform: translate(-8px, 8px) scale(0.4);
+    transform: translate(-6px, 6px) scale(0.4);
   }
 }
 
@@ -382,14 +663,96 @@
 
 /* ── Smaller screens ──────────────────────────────────────────────────────── */
 
-@media (max-width: 960px) {
-  .tracks-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 860px) {
+  .tracks-console {
+    grid-template-columns: 1fr;
+  }
+
+  .tracks-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .track-select {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 6px;
+    padding: 12px 8px 10px;
+    text-align: center;
+  }
+
+  .track-select:hover,
+  .track-select:focus-visible {
+    transform: translateY(-3px);
+  }
+
+  .track-select::before {
+    top: auto;
+    right: 10px;
+    bottom: 0;
+    left: 10px;
+    width: auto;
+    height: 3px;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .track-select-channel {
+    order: -1;
+  }
+
+  .tracks-panel-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tracks-panel-art {
+    order: -1;
+    justify-self: center;
+  }
+
+  .tracks-reticle {
+    width: 136px;
+    height: 136px;
+  }
+
+  .tracks-panel-art .track-planet {
+    width: 104px;
+    height: 104px;
+  }
+
+  .tracks-panel-art .track-planet-body {
+    width: 72px;
+    height: 72px;
+    font-size: 1.8rem;
   }
 }
 
-@media (max-width: 600px) {
-  .tracks-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 520px) {
+  .tracks-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tracks-panel-meta {
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tracks-panel,
+  .tracks-panel-status-dot,
+  .track-planet--pulse::before,
+  .track-planet--pulse::after,
+  .track-planet--atom::before,
+  .track-planet--atom::after,
+  .track-planet--orbit::after,
+  .track-planet--spin svg,
+  .track-planet--bounce,
+  .track-planet--bounce::before,
+  .track-planet--launch svg,
+  .track-planet--launch::after {
+    animation: none;
+  }
+
+  .track-select:hover,
+  .track-select:focus-visible {
+    transform: none;
   }
 }

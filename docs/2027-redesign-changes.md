@@ -14,7 +14,7 @@ This explains the changes made for the 2027 site (branch `space-theme-2027`). If
 
 | Director's goal | What was built |
 | --- | --- |
-| 1. Six official tracks | A "Choose Your Mission" section with one card per track. Each card has its own colour, an animated planet icon, and a short tagline. Selecting a card opens a "mission brief" with a description and starter ideas. |
+| 1. Six official tracks | A "Choose Your Mission" console: six compact planet selectors and one shared briefing panel. Each track has its own colour, animated planet icon, official description, and focus chips. |
 | 2. Why Join Hack@URI? | Seven reason cards (the seventh, the welcoming community, is full width) and a strip of 2026 numbers. |
 | 3. Sponsors, Partners & Donors | Logos on light plates grouped by tier, donors by name, a "Sponsor Hack@URI 2027" block with four benefits, and a contact card (email, inquiry form, donate). Only organizations marked `confirmed: true` are shown; until one is, the section says the list is being confirmed. |
 | 4. Forms & Get Involved | Four cards: Judge Application, Mentor Application, Workshop Proposal, Sponsorship & Partnership Inquiries. Each shows a disabled "Opening soon" button until its link is pasted in. Participant Registration is the Register button in the hero and on the landing page instead of a card (`REGISTRATION_URL` in `content/site.js`). |
@@ -121,7 +121,7 @@ The starfield is one `<canvas>`, with planets and a rocket drawn as SVG on top o
 ### Accessibility and performance
 
 - Every interactive element is a real link or button, with a visible focus ring for keyboard users.
-- Expanding items (track cards, FAQ, menus) announce their open or closed state to screen readers.
+- Expanding items (FAQ, menus) and pressed track selectors announce their state to screen readers.
 - Visitors who ask their device for reduced motion get a still page: no looping animations, no scroll-in effects, and a single still frame of stars.
 - A "Skip to content" link is the first stop for keyboard users.
 - Images below the top of the page load only when needed.
@@ -179,7 +179,7 @@ Files were moved with `git mv`, so `git log --follow <file>` still shows their h
 This wording was written during the redesign and has not been approved by the director:
 
 - Hero tagline ("Launch your ideas into orbit.") and description, in `content/site.js`.
-- Track taglines, descriptions, and starter ideas, in `content/tracks.js`.
+- Track taglines (hooks distilled from the official blurbs) in `content/tracks.js`. Official track descriptions are in place; focus chips are drawn from that copy.
 - The one-line descriptions under each Why Join reason, in `content/whyJoin.js`. The seven headings are the director's.
 - Sponsorship benefits and contact text, in `content/sponsors.js`.
 - The small labels above section titles ("Mission control", "Flight crew", and so on), in `SECTIONS` in `content/site.js`.

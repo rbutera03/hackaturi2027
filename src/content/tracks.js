@@ -4,13 +4,13 @@
 //
 //   icon    a key of TRACK_ICONS in src/sections/Tracks.jsx
 //   accent  one of the theme accent colours: cyan, purple, yellow, mint, pink, blue
-//   motion  the looping animation on the card's planet:
+//   motion  the looping animation on the selector's planet:
 //           pulse, atom, orbit, spin, bounce, launch
-//   ideas   example projects listed in the card's "mission brief"
+//   focus   short chips drawn from the official track description
 
 export const TRACKS_INTRO = {
   title: 'Choose Your Mission',
-  lead: 'Six tracks, six ways to explore. Pick the one that excites you most and select a card to open its mission brief.',
+  lead: 'Six tracks, six ways to explore. Select a track to open its briefing.',
 };
 
 export const TRACKS = [
@@ -21,15 +21,10 @@ export const TRACKS = [
     icon: 'brain',
     accent: 'cyan',
     motion: 'pulse',
-    tagline: 'Build with models that learn, reason, and create.',
+    tagline: 'Push the boundaries of what AI can do.',
     description:
-      'Put machine learning and generative AI to work on a real problem. Train or fine-tune a model, build an agent, or give an everyday tool a smarter brain.',
-    ideas: [
-      'A study assistant that turns lecture notes into practice quizzes',
-      'Computer vision that sorts recycling from trash',
-      'An agent that automates a tedious campus task',
-      "A tool that explains or checks another model's output",
-    ],
+      'Explore the power of artificial intelligence by building intelligent solutions to real-world challenges. From generative AI and machine learning to autonomous agents and automation, this track encourages hackers to push the boundaries of what AI can do.',
+    focus: ['Generative AI', 'Machine learning', 'Autonomous agents', 'Automation'],
   },
   {
     id: 'quantum',
@@ -38,15 +33,10 @@ export const TRACKS = [
     icon: 'atom',
     accent: 'purple',
     motion: 'atom',
-    tagline: 'Explore computing beyond ones and zeros.',
+    tagline: 'Think beyond traditional computing.',
     description:
-      'Experiment with qubits, superposition, and entanglement using simulators and open-source quantum toolkits. No physics degree needed: build a visualization, a quantum-inspired game, or a small algorithm demo that shows what quantum can do.',
-    ideas: [
-      'An interactive circuit builder that shows what each gate does',
-      'A quantum random number generator that powers a game',
-      "A visual explainer for Grover's or Shor's algorithm",
-      'A classical vs. quantum comparison on an optimization puzzle',
-    ],
+      'Step into the future of computing! Explore quantum algorithms, simulations, and emerging technologies to develop creative solutions to complex problems. Whether you\'re new to quantum computing or already exploring the field, this track challenges you to think beyond traditional computing.',
+    focus: ['Quantum algorithms', 'Simulations', 'Emerging tech'],
   },
   {
     id: 'fintech',
@@ -55,15 +45,10 @@ export const TRACKS = [
     icon: 'coins',
     accent: 'yellow',
     motion: 'orbit',
-    tagline: 'Reimagine how people save, spend, and invest.',
+    tagline: 'Make finance smarter, safer, and more accessible.',
     description:
-      'Build tools that make money easier to understand and manage. Think budgeting, payments, investing, fraud detection, or financial literacy for students and small businesses.',
-    ideas: [
-      "A budgeting app designed around a college student's semester",
-      'A dashboard that explains market data in plain language',
-      'A tool that helps a small business track cash flow',
-      'A game that teaches the basics of investing',
-    ],
+      'Reimagine the future of finance through technology! Build innovative solutions that make financial services smarter, safer, and more accessible. Explore digital payments, financial literacy, fraud detection, investing, and the technologies transforming how people manage money.',
+    focus: ['Digital payments', 'Financial literacy', 'Fraud detection', 'Investing'],
   },
   {
     id: 'global-impact',
@@ -72,15 +57,10 @@ export const TRACKS = [
     icon: 'globe',
     accent: 'mint',
     motion: 'spin',
-    tagline: 'Use technology to make communities stronger.',
+    tagline: 'Think globally, innovate locally.',
     description:
-      'Take on challenges in health, sustainability, education, accessibility, and local government. Build something that helps a real community, in Rhode Island or anywhere in the world.',
-    ideas: [
-      'A map of local food pantries and their open hours',
-      'An accessibility tool for getting around campus',
-      'A tracker for coastal flooding or air quality',
-      'A platform that makes public data easier to use',
-    ],
+      'Think globally, innovate locally! Create technology-driven solutions that address real challenges facing communities around the world. From sustainability and education to accessibility and civic engagement, this track empowers hackers to build solutions that make a meaningful difference.',
+    focus: ['Sustainability', 'Education', 'Accessibility', 'Civic engagement'],
   },
   {
     id: 'gaming-creative',
@@ -89,31 +69,21 @@ export const TRACKS = [
     icon: 'gamepad',
     accent: 'pink',
     motion: 'bounce',
-    tagline: 'Make something people can play, see, or hear.',
+    tagline: 'Creativity without limits.',
     description:
-      'Blend code with art, music, storytelling, and design. Build a game, an interactive installation, a generative art piece, or an AR/VR experience. All majors welcome.',
-    ideas: [
-      'A game with an original mechanic, built in a weekend',
-      'Generative art or music driven by live data',
-      'An AR filter or a VR scene',
-      'An interactive story with branching choices',
-    ],
+      'Where imagination meets innovation! Bring your creative ideas to life through game development, interactive experiences, digital storytelling, and immersive technologies. Whether you\'re building a game, experimenting with AR/VR, or creating something entirely new, this track is all about creativity without limits.',
+    focus: ['Game development', 'Interactive experiences', 'Digital storytelling', 'AR/VR'],
   },
   {
     id: 'beginner-zone',
-    name: 'Beginner Zone: Open Innovation',
+    name: 'Beginner Zone — Open Innovation',
     shortName: 'Beginner Zone',
     icon: 'rocket',
     accent: 'blue',
     motion: 'launch',
-    tagline: 'New to hacking? Start here and build anything.',
+    tagline: 'Explore, experiment, and build anything.',
     description:
-      'A track designed for first-time hackers. There is no set theme: pick any idea, learn as you go, and ship your very first project.',
-    ideas: [
-      'Your first website or mobile app',
-      'A simple game',
-      'A helpful bot or automation',
-      "Anything you've always wanted to try building",
-    ],
+      'New to hackathons? This is your space to explore, experiment, and build! The Beginner Zone welcomes projects of all kinds, giving first-time hackers the freedom to bring any idea to life. With beginner-friendly resources, workshops, and mentorship, no prior hackathon experience is necessary. Just bring your curiosity and creativity!',
+    focus: ['Open innovation', 'Workshops', 'Mentorship', 'First-time hackers'],
   },
 ];
