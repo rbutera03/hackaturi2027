@@ -68,5 +68,5 @@ export const SPONSORSHIP = {
   infoUrl: 'https://sponsor.hackaturi.com',
   infoLabel: 'More Information',
   // When false, the logo crawl only moves when the visitor scrubs it.
-  autoScroll: true,
+  autoScroll: false,
 };

@@ -8,7 +8,7 @@ export const EVENT = {
   name: 'Hack@URI',
   year: 2027,
   title: 'Hack@URI 2027',
-  tagline: 'Launch your ideas into orbit.',
+  tagline: 'Launch your ideas into orbit!',
   description:
     "A weekend of building, learning, and exploring at the University of Rhode Island. Bring an idea or find one here, team up, and ship something you're proud of.",
 

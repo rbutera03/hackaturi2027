@@ -3,7 +3,6 @@
 //
 // The links are NOT listed here. They are built from:
 //   - SECTIONS in content/site.js        (every section with inNav: true)
-//   - FORMS in content/getInvolved.js    (the "Get Involved" menu)
 //   - content/archive/index.js           (the "Archive" menu)
 //
 // Behaviour: one set of markup for every screen size. Below the breakpoint in
@@ -20,23 +19,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FaChevronDown } from 'react-icons/fa';
 import { EVENT, SECTIONS } from '../content/site.js';
-import { FORMS } from '../content/getInvolved.js';
 import { ARCHIVE_NAV_ITEMS } from '../content/archive/index.js';
 import logo from '../assets/space-ram-head.webp';
 import './Header.css';
 
 const NAV_ITEMS = [
-  ...SECTIONS.filter((section) => section.inNav).map((section) =>
-    section.id === 'get-involved'
-      ? {
-          ...section,
-          children: [
-            { href: `#${section.id}`, label: 'Overview' },
-            ...FORMS.map((form) => ({ href: `#form-${form.id}`, label: form.navLabel })),
-          ],
-        }
-      : section
-  ),
+  ...SECTIONS.filter((section) => section.inNav),
   ...(ARCHIVE_NAV_ITEMS.length > 0
     ? [{ id: 'archive', label: 'Archive', children: ARCHIVE_NAV_ITEMS.map((item) => ({ href: item.id, label: item.label })) }]
     : []),

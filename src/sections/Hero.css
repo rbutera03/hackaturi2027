@@ -1,12 +1,21 @@
 /* Hero.css — top of the home page */
 
-.section--home {
+/* Doubled class on purpose: base.css loads after this file, so a plain
+   .section--home loses to the .section padding there. The bottom padding is
+   left to .section so the gap below the hero matches every other section. */
+.section.section--home {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   min-height: 100vh;
   min-height: 100svh;
-  padding-top: calc(var(--header-height) + 28px);
-  padding-bottom: 40px;
+  /* Keeps the date/location line clear of the fixed header. */
+  padding-top: calc(var(--header-height) + 40px);
+}
+
+/* Center the hero when it fits; otherwise stay pinned below the header. */
+.section--home > .section-inner {
+  width: 100%;
+  margin-block: auto;
 }
 
 .hero {
@@ -185,10 +194,6 @@
 /* ── Smaller screens: art above the text ──────────────────────────────────── */
 
 @media (max-width: 860px) {
-  .section--home {
-    padding-bottom: 40px;
-  }
-
   .hero {
     grid-template-columns: 1fr;
     gap: 12px;

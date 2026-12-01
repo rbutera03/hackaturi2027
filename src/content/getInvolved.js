@@ -7,12 +7,12 @@
 // shows a disabled "Opening soon" button, so nothing here can point at an
 // unapproved or out-of-date form.
 //
-//   navLabel  short name used in the header's "Get Involved" menu
+//   navLabel  short name shown on the form's tab button
 //   icon      a key of FORM_ICONS in src/sections/GetInvolved.jsx
 
 export const GET_INVOLVED_INTRO = {
-  title: 'Get Involved',
-  lead: 'There is a seat on this mission for everyone. Find the role that fits you.',
+  title: 'Be Part of the Team!',
+  lead: 'We\'re looking for volunteers to help make Hack@URI 2027 the best it can be. There is a seat on this mission for everyone. Find the role that fits you!',
 };
 
 export const FORMS = [
@@ -23,7 +23,7 @@ export const FORMS = [
     title: 'Judge Application',
     description: 'Evaluate projects and celebrate the standout work and innovation created during Hack@URI.',
     cta: 'Apply to judge',
-    url: null,
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLScVoJlKB7lePUF3TSG3cWZEEbzBetdELHGawbGiftzKyTuKKA/viewform?usp=preview',
   },
   {
     id: 'mentor',
@@ -32,9 +32,9 @@ export const FORMS = [
     title: 'Mentor Application',
     description: 'Guide participants through technical hurdles and support their creativity throughout the event.',
     cta: 'Apply to mentor',
-    url: null,
+    url: 'https://forms.gle/pWW6kZjLATQcrvZW6',
   },
-  {
+  /*{
     id: 'workshop',
     navLabel: 'Workshop',
     icon: 'workshop',
@@ -42,15 +42,15 @@ export const FORMS = [
     description: 'Share your technical expertise or industry insight by leading a workshop for our hackers.',
     cta: 'Propose a workshop',
     url: null,
-  },
+  },*/
   {
     id: 'sponsor',
     navLabel: 'Sponsor',
     icon: 'sponsor',
     title: 'Sponsorship & Partnership Inquiries',
     description: 'Support the next generation of innovators as a sponsor or community partner.',
-    cta: 'Send an inquiry',
-    url: null,
+    cta: 'More Information',
+    url: 'https://sponsor.hackaturi.com',
     // Adds an "or email us" link under the button, so sponsors can always reach us.
     showEmail: true,
   },

@@ -19,7 +19,8 @@ const Hero = () => {
   const artRef = useRef(null);
 
   // The art leans toward the mouse, and swiping over the ram spins it with
-  // soft zero-g momentum. Skipped on touch and for reduced-motion visitors.
+  // soft zero-g momentum. On load the ram drifts a little to show it can be
+  // spun. All skipped on touch and for reduced-motion visitors.
   useEffect(() => {
     const art = artRef.current;
     const canTilt =
@@ -27,18 +28,25 @@ const Hero = () => {
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!art || !canTilt) return undefined;
 
-    let tiltFrame = 0;
-    let spinFrame = 0;
-    let spin = 0;
-    let velocity = 0;
-    let lastX = null;
-    let lastY = null;
-    let dragging = false;
-
     const SENSITIVITY = 0.18;
     const FRICTION = 0.988;
     const MAX_VELOCITY = 6;
     const MIN_VELOCITY = 0.015;
+    // Degrees the ram drifts on page load, as a hint that it can be spun.
+    const INTRO_SPIN = 60;
+
+    let tiltFrame = 0;
+    let spinFrame = 0;
+    let lastX = null;
+    let lastY = null;
+    let dragging = false;
+
+    // Intro: the ram starts tilted with a little momentum and coasts upright.
+    // The start angle is exactly what that momentum covers before it dies out.
+    let velocity = INTRO_SPIN * (1 - FRICTION);
+    let spin = 0;
+    for (let v = velocity; Math.abs(v) > MIN_VELOCITY; v *= FRICTION) spin -= v;
+    art.style.setProperty('--spin', spin.toFixed(2));
 
     const onPointerMove = (event) => {
       if (!tiltFrame) {
