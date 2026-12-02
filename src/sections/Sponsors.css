@@ -125,12 +125,20 @@
   margin-top: clamp(20px, 3vw, 32px);
 }
 
-.sponsor-tier--lead {
+.sponsor-tier--platinum {
   --plate-width: 360px;
   --plate-height: 170px;
-  --plate-rim: rgba(255, 244, 163, 0.55);
-  --plate-glow: rgba(255, 229, 102, 0.22);
-  --plate-sheen: rgba(255, 244, 163, 0.28);
+  /* Platinum metal (#e5e4e2) — cool silver-white, not the warm yellow
+     this tier inherited from the old "lead" tier (which read as gold). */
+  --plate-rim: rgba(229, 228, 226, 0.9);
+  --plate-glow: rgba(213, 220, 232, 0.3);
+  --plate-sheen: rgba(255, 255, 255, 0.38);
+}
+
+/* Match the platinum tier label to the same platinum rim as its plates. */
+.sponsor-tier--platinum .sponsor-tier-label {
+  border-color: var(--plate-rim);
+  color: #eef0f3;
 }
 
 .sponsor-tier--gold {
@@ -275,6 +283,26 @@ a.sponsor-plate:focus-visible {
     inset 0 1px 0 color-mix(in srgb, var(--plate-sheen) 70%, transparent);
 }
 
+/* Name shown in place of a logo that is not there yet. Dark ink on the
+   plate's light centre pocket — the inherited pale page text (#d7defc)
+   is unreadable there, as is <img> alt text. The white halo keeps it
+   legible where a long name reaches the plate's darker edges. */
+.sponsor-plate-name {
+  position: relative;
+  z-index: 1;
+  color: var(--space-ink);
+  font-family: var(--font-accent);
+  /* Scales with the tier's plate size (platinum largest, partners smallest). */
+  font-size: clamp(0.95rem, calc(var(--plate-height) * 0.17), 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.95),
+    0 1px 3px rgba(255, 255, 255, 0.9);
+}
+
 /* Any logo shape is scaled down to fit inside the plate. */
 .sponsor-plate img {
   position: relative;
@@ -284,6 +312,11 @@ a.sponsor-plate:focus-visible {
   max-width: 100%;
   max-height: calc(var(--plate-height) - var(--plate-pad-y) * 2);
   object-fit: contain;
+  /* Alt text (shown briefly / if the fallback above has not kicked in)
+     gets the same readable dark ink instead of the pale page text. */
+  color: var(--space-ink);
+  font-family: var(--font-accent);
+  font-weight: 800;
   /* Soft white bloom + thin dark edge so both dark and light logo parts hold. */
   filter:
     drop-shadow(0 0 0.6px rgba(8, 12, 40, 0.45))
@@ -421,10 +454,6 @@ a.sponsor-plate:focus-visible {
   .sponsor-contact-actions-row .btn {
     width: 100%;
   }
-
-  .sponsors-constellation {
-    height: clamp(435px, 64vh, 675px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -452,4 +481,43 @@ a.sponsor-plate:focus-visible {
     transform: none !important;
   }
 
+}
+
+/* ── Touch / small screens: no crawl viewport ──────────────────────────────
+   The fixed-height viewport above only understands hover + wheel. On a
+   phone there is no hover and no wheel, so the crawl could not be scrubbed
+   at all — and every swipe started on the (full-width, ~64vh tall) viewport
+   instead of scrolling the page, leaving visitors stuck at this section
+   with the lower tiers and the CTA clipped out of reach. Drop the viewport
+   entirely there: sponsors flow in the page at their natural height, so a
+   swipe scrolls the page and reveals each tier (and the CTA) in turn.
+   Kept last so it also wins over the reduced-motion rules above. */
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+  .sponsors-constellation {
+    height: auto;
+    overflow: visible;
+  }
+
+  .sponsors-crawl-stage {
+    position: relative;
+    inset: auto;
+    height: auto;
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .sponsors-crawl {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    /* The JS crawl drives the crawl with an inline transform; it must
+       never shift content that is laid out in normal page flow. */
+    transform: none !important;
+  }
+
+  .sponsors-crawl-set {
+    padding-bottom: 24px;
+  }
 }

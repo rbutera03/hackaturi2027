@@ -8,8 +8,13 @@
 // SPONSORSHIP.autoScroll in content/sponsors.js. While hovered or focused,
 // motion pauses and the wheel scrubs a single pass only — clamped so you
 // cannot scroll past the first or last section.
+//
+// On touch / small screens there is no hover or wheel to scrub with, so
+// Sponsors.css drops the fixed-height viewport and lays the logos out in
+// normal page flow instead; the crawl (and its wheel handler) is disabled
+// there so a swipe always scrolls the page.
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FaEnvelope, FaExternalLinkAlt, FaHeart } from 'react-icons/fa';
 import Reveal from '../components/Reveal.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
@@ -29,13 +34,22 @@ const visibleTiers = SPONSOR_TIERS.map((tier) => ({
 const AUTO_SPEED = 28; // px per second upward
 
 const SponsorLogo = ({ sponsor }) => {
-  const image = <img src={sponsor.logo} alt={sponsor.name} loading="lazy" />;
+  // No logo file yet (or it fails to load): show the name as readable
+  // text instead of the <img> alt text, which is pale on the plate's
+  // light centre and washes out (see .sponsor-plate-name in Sponsors.css).
+  const [logoMissing, setLogoMissing] = useState(!sponsor.logo);
+  const content =
+    logoMissing || !sponsor.logo ? (
+      <span className="sponsor-plate-name">{sponsor.name}</span>
+    ) : (
+      <img src={sponsor.logo} alt={sponsor.name} loading="lazy" onError={() => setLogoMissing(true)} />
+    );
   return sponsor.url ? (
     <a className="sponsor-plate" href={sponsor.url} target="_blank" rel="noopener noreferrer">
-      {image}
+      {content}
     </a>
   ) : (
-    <span className="sponsor-plate">{image}</span>
+    <span className="sponsor-plate">{content}</span>
   );
 };
 
@@ -44,7 +58,7 @@ const SponsorContact = ({ ctaRef }) => (
     <div className="sponsor-contact">
       <div>
         <h4>{SPONSORSHIP.contactTitle}</h4>
-        <p>{SPONSORSHIP.lead}</p>
+        <p>{SPONSORSHIP.platinum}</p>
       </div>
       <div className="sponsor-contact-actions">
         <div className="sponsor-contact-actions-row">
@@ -95,6 +109,12 @@ const Sponsors = ({ eyebrow }) => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Manual scrub still works when auto-scroll is off; only the free-run loop is skipped.
     const canAutoScroll = autoScroll && !reduceMotion;
+    // Mirrors the touch / small-screen block at the end of Sponsors.css:
+    // there the logos are in normal page flow, so never transform them and
+    // never intercept scrolling. Re-checked in measure() (via ResizeObserver
+    // / media change) so rotating or resizing across the breakpoint works.
+    const staticQuery = window.matchMedia('(max-width: 640px), (hover: none) and (pointer: coarse)');
+    let staticLayout = staticQuery.matches;
 
     let offset = 0;
     let contentHeight = firstSet.offsetHeight;
@@ -113,6 +133,8 @@ const Sponsors = ({ eyebrow }) => {
     };
 
     const measure = () => {
+      staticLayout = staticQuery.matches;
+      if (staticLayout) offset = 0;
       contentHeight = firstSet.offsetHeight;
       // Stop short of the bottom fade so the CTA is not parked in the blur.
       const fadeBand = stage.clientHeight * 0.1;
@@ -125,7 +147,7 @@ const Sponsors = ({ eyebrow }) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      if (canAutoScroll && !hovering) {
+      if (canAutoScroll && !hovering && !staticLayout) {
         offset += AUTO_SPEED * dt;
         apply();
 
@@ -158,7 +180,8 @@ const Sponsors = ({ eyebrow }) => {
     };
 
     const onWheel = (event) => {
-      if (!hovering) return;
+      // In the static (touch / small-screen) layout the page owns scrolling.
+      if (staticLayout || !hovering) return;
 
       const dy = event.deltaY;
       const atTop = offset <= 0;
@@ -190,10 +213,12 @@ const Sponsors = ({ eyebrow }) => {
     stage.addEventListener('focusin', onPointerEnter);
     stage.addEventListener('focusout', onFocusOut);
     stage.addEventListener('wheel', onWheel, { passive: false });
+    staticQuery.addEventListener('change', measure);
 
     return () => {
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
+      staticQuery.removeEventListener('change', measure);
       stage.removeEventListener('pointerenter', onPointerEnter);
       stage.removeEventListener('pointerleave', onPointerLeave);
       stage.removeEventListener('focusin', onPointerEnter);
@@ -204,7 +229,7 @@ const Sponsors = ({ eyebrow }) => {
 
   return (
     <>
-      <SectionHeading eyebrow={eyebrow} title={SPONSORS_COPY.title} lead={SPONSORS_COPY.lead} />
+      <SectionHeading eyebrow={eyebrow} title={SPONSORS_COPY.title} platinum={SPONSORS_COPY.platinum} />
 
       {nothingConfirmed && (
         <>
@@ -222,7 +247,7 @@ const Sponsors = ({ eyebrow }) => {
           ref={stageRef}
           className="sponsors-constellation"
           tabIndex={0}
-          aria-label="Sponsors and partners. Hover and scroll to control the crawl."
+          aria-label="Sponsors and partners"
         >
           <div className="sponsors-crawl-stage">
             <div className="sponsors-crawl" ref={crawlRef}>

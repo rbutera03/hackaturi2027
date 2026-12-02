@@ -9,7 +9,7 @@
 
 // Tiers, in the order they are displayed. An empty tier is not shown.
 export const SPONSOR_TIERS = [
-  { id: 'lead', label: 'Lead Sponsor' },
+  { id: 'platinum', label: 'Platinum Sponsor' },
   { id: 'gold', label: 'Gold Sponsors' },
   { id: 'silver', label: 'Silver Sponsors' },
   { id: 'bronze', label: 'Bronze Sponsors' },
@@ -17,13 +17,13 @@ export const SPONSOR_TIERS = [
 ];
 
 export const SPONSORS = [
-  // ── Lead ────────────────────────────────────────────────────────────────────
-  { name: '', tier: '', logo: '/images/sponsors/', url: '', confirmed: false },
+  // ── Platinum ────────────────────────────────────────────────────────────────────
+  { name: 'yconic', tier: 'platinum', logo: '/images/sponsors/yconic.png', url: '', confirmed: true },
+  { name: 'privisocial', tier: 'platinum', logo: '/images/sponsors/privisocial.png', url: '', confirmed: true },
 
   // ── Gold ────────────────────────────────────────────────────────────────────
   { name: 'Rise Up', tier: 'gold', logo: '/images/sponsors/riseup.png', url: '', confirmed: true },
-  { name: 'yconic', tier: 'gold', logo: '/images/sponsors/yconic.png', url: '', confirmed: true },
-  { name: 'Joel Steel', tier: 'gold', logo: '/images/sponsors/joel_steel.png', url: '', confirmed: true },
+  { name: 'Joel Steele', tier: 'gold', logo: '/images/sponsors/joel_steel.png', url: '', confirmed: true },
 
   // ── Silver ──────────────────────────────────────────────────────────────────
   { name: 'Amazon', tier: 'silver', logo: '/images/sponsors/amazon.png', url: '', confirmed: true },
@@ -68,5 +68,5 @@ export const SPONSORSHIP = {
   infoUrl: 'https://sponsor.hackaturi.com',
   infoLabel: 'More Information',
   // When false, the logo crawl only moves when the visitor scrubs it.
-  autoScroll: false,
+  autoScroll: true,
 };

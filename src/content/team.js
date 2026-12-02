@@ -139,7 +139,7 @@ export const TEAM_GROUPS = [
         role: '', 
         major: 'Computer Science', 
         classYear: '2027', 
-        funFact: '', 
+        funFact: 'I can do a rainbow flick with a soccer ball', 
         linkedin: '', 
         github: '' 
       }
@@ -149,9 +149,17 @@ export const TEAM_GROUPS = [
     id: 'logistics',
     label: 'Logistics',
     members: [
+      {name: 'Kat Toolan', 
+        avatar: '/images/team-photos/execs/kat.jpg',
+        role: 'Lead', 
+        major: 'Computer Science, Data Science, Chinese', 
+        classYear: '2027', funFact: 'I am trained in archery', 
+        linkedin: 'https://www.linkedin.com/in/kat-toolan/', 
+        github: 'https://github.com/hellosmallkat' 
+      },
       {name: 'Zuni Smiling Perez', 
         avatar: '/images/team-photos/logistic/zuni.jpg', 
-        role: 'Lead', 
+        role: '', 
         major: 'Chemistry B.S.', 
         classYear: '2028', 
         funFact: 'Freshman year I hid around 800 easter eggs all over URI Kingston campus', 
@@ -172,7 +180,7 @@ export const TEAM_GROUPS = [
         role: '', 
         major: 'Computer Science', 
         classYear: '2027', 
-        funFact: '', 
+        funFact: 'I am currently learning how to crochet', 
         linkedin: 'https://www.linkedin.com/in/allison-vomaska-28a58929b/', 
         github: '' 
       }
