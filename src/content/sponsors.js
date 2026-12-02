@@ -22,13 +22,13 @@ export const SPONSORS = [
 
   // ── Gold ────────────────────────────────────────────────────────────────────
   { name: 'Rise Up', tier: 'gold', logo: '/images/sponsors/riseup.png', url: '', confirmed: true },
+  { name: 'yconic', tier: 'gold', logo: '/images/sponsors/yconic.png', url: '', confirmed: true },
   { name: 'Joel Steel', tier: 'gold', logo: '/images/sponsors/joel_steel.png', url: '', confirmed: true },
 
   // ── Silver ──────────────────────────────────────────────────────────────────
   { name: 'Amazon', tier: 'silver', logo: '/images/sponsors/amazon.png', url: '', confirmed: true },
   { name: 'Brightstar', tier: 'silver', logo: '/images/sponsors/brightstar.png', url: '', confirmed: true },
   { name: 'Innovation Labs', tier: 'silver', logo: '/images/sponsors/innovation_labs.png', url: '', confirmed: true },
-  { name: 'yconic', tier: 'silver', logo: '/images/sponsors/yconic.png', url: '', confirmed: true },
 
   // ── Bronze ──────────────────────────────────────────────────────────────────
   { name: 'First Point Power', tier: 'bronze', logo: '/images/sponsors/first_point_power.png', url: '', confirmed: true },

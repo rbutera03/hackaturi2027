@@ -197,7 +197,7 @@
   width: min(var(--plate-width), 82vw);
   height: var(--plate-height);
   padding: var(--plate-pad-y) 18px;
-  border: 1px solid color-mix(in srgb, var(--plate-rim) 70%, transparent);
+  border: 3.5px solid color-mix(in srgb, var(--plate-rim) 95%, transparent);
   border-radius: 18px;
   /* Soft viewport chamfer — reads like a HUD / mission badge. */
   clip-path: polygon(
@@ -210,16 +210,22 @@
     0 calc(100% - 10px),
     0 10px
   );
-  /* Light mist for logo contrast — softer than a white card, less gloss than before. */
+  /* Glass plate with a brighter center pocket so logos (esp. light type) stay readable. */
   background:
-    linear-gradient(160deg, color-mix(in srgb, var(--plate-sheen) 35%, transparent), transparent 38%),
-    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18) 70%, transparent),
+    linear-gradient(160deg, color-mix(in srgb, var(--plate-sheen) 42%, transparent), transparent 38%),
+    radial-gradient(
+      ellipse 72% 58% at 50% 48%,
+      rgba(255, 255, 255, 0.78),
+      rgba(255, 255, 255, 0.38) 52%,
+      rgba(255, 255, 255, 0.12) 78%,
+      transparent
+    ),
     radial-gradient(circle at 50% 110%, var(--plate-glow), transparent 55%),
-    rgba(255, 255, 255, 0.14);
+    rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--plate-rim) 35%, transparent),
+    0 0 0 2.5px color-mix(in srgb, var(--plate-rim) 70%, transparent),
     0 0 28px var(--plate-glow),
     inset 0 1px 0 color-mix(in srgb, var(--plate-sheen) 40%, transparent),
     inset 0 -14px 22px rgba(7, 10, 46, 0.08);
@@ -239,8 +245,8 @@
   width: 12px;
   height: 12px;
   pointer-events: none;
-  border: 1.5px solid var(--plate-rim);
-  opacity: 0.85;
+  border: 2.5px solid var(--plate-rim);
+  opacity: 1;
 }
 
 .sponsor-plate::before {
@@ -263,7 +269,7 @@ a.sponsor-plate:focus-visible {
   transform: translateY(-5px);
   border-color: var(--plate-rim);
   box-shadow:
-    0 0 0 1px var(--plate-rim),
+    0 0 0 3px var(--plate-rim),
     0 0 36px var(--plate-glow),
     0 14px 30px rgba(7, 10, 46, 0.4),
     inset 0 1px 0 color-mix(in srgb, var(--plate-sheen) 70%, transparent);
@@ -278,6 +284,11 @@ a.sponsor-plate:focus-visible {
   max-width: 100%;
   max-height: calc(var(--plate-height) - var(--plate-pad-y) * 2);
   object-fit: contain;
+  /* Soft white bloom + thin dark edge so both dark and light logo parts hold. */
+  filter:
+    drop-shadow(0 0 0.6px rgba(8, 12, 40, 0.45))
+    drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
 }
 
 @media (prefers-reduced-motion: reduce) {

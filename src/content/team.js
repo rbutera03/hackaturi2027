@@ -168,7 +168,7 @@ export const TEAM_GROUPS = [
         github: '' 
       },
       {name: 'Allison Vomaska', 
-        avatar: '', 
+        avatar: '/images/team-photos/logistic/allison.jpg', 
         role: '', 
         major: 'Computer Science', 
         classYear: '2027', 
