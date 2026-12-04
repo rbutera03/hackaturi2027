@@ -93,7 +93,7 @@ All in `src/content/site.js` unless noted.
 
 ### 5. Update the content
 
-- [ ] Tracks: `src/content/tracks.js`. Add, remove, or reorder entries and the section follows (compact selectors + one shared briefing panel). Each track needs `focus` chips drawn from its description. If the number of tracks changes, also update "Six tracks" in `TRACKS_INTRO`.
+- [ ] Tracks: `src/content/tracks.js`. Add, remove, or reorder entries and the section follows (compact selectors + one shared briefing panel). Each track needs `focus` chips drawn from its description. If the number of tracks changes, also update "Six tracks" in `TRACKS_INTRO`. Side activities (for example the Cybersecurity CTF) are the `ACTIVITIES` list in the same file: they appear under a divider below the tracks, and show "More info coming soon!" until `comingSoon` is set to `false` and the tagline, description, and focus chips are filled in.
 - [ ] Why Join and stats: `src/content/whyJoin.js`.
 - [ ] FAQ: `src/content/faq.js`.
 - [ ] Team: `src/content/team.js` and `public/images/team-photos/`.

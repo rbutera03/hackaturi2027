@@ -195,7 +195,7 @@ export const TEAM_GROUPS = [
         role: '', 
         major: 'Computer Science', 
         classYear: '2028', 
-        funFact: '', 
+        funFact: 'I\'ve pet a capybara before, and surprisingly, they feel like hay!', 
         linkedin: 'https://www.linkedin.com/in/cheenie-ricafort', 
         github: '' 
       },

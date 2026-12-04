@@ -64,6 +64,7 @@
   --accent-pink: #ff7ad9;
   --accent-yellow: var(--space-yellow);
   --accent-mint: var(--space-mint);
+  --accent-orange: #ffa24d;
 
   /* ── ROLES: buttons ────────────────────────────────────────────────────── */
   /* Slightly deeper than the palette blue/purple so white text meets 4.5:1. */

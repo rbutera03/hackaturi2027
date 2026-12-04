@@ -3,7 +3,8 @@
 // updates itself.
 //
 //   icon    a key of TRACK_ICONS in src/sections/Tracks.jsx
-//   accent  one of the theme accent colours: cyan, purple, yellow, mint, pink, blue
+//   accent  one of the theme accent colours: cyan, purple, yellow, mint, pink, blue,
+//           orange
 //   motion  the looping animation on the selector's planet:
 //           pulse, atom, orbit, spin, bounce, launch
 //   focus   short chips drawn from the official track description
@@ -11,6 +12,13 @@
 export const TRACKS_INTRO = {
   title: 'Choose Your Mission',
   lead: 'Six tracks, six ways to explore. Select a track to open its briefing.',
+};
+
+// Shown when the "?" beside the track list is hovered, tapped or activated
+// from the keyboard. `label` is what screen readers call the button.
+export const TRACKS_HELP = {
+  label: 'How tracks and activities work',
+  text: 'You can submit your project to only one main track. Activities are separate, so you can also take part in an activity.',
 };
 
 export const TRACKS = [
@@ -85,5 +93,32 @@ export const TRACKS = [
     description:
       'New to hackathons? This is your space to explore, experiment, and build! The Beginner Zone welcomes projects of all kinds, giving first-time hackers the freedom to bring any idea to life. With beginner-friendly resources, workshops, and mentorship, no prior hackathon experience is necessary. Just bring your curiosity and creativity!',
     focus: ['Open innovation', 'Workshops', 'Mentorship', 'First-time hackers'],
+  },
+];
+
+// Side activities that run alongside the tracks. They sit under a divider at
+// the bottom of the track list and carry ACTIVITY_COPY.label instead of a
+// channel number.
+//
+// While `comingSoon` is true the briefing is hidden behind "???" and shows
+// ACTIVITY_COPY.comingSoon. When the details are ready, set comingSoon: false
+// and fill in tagline, description and focus exactly like a track.
+export const ACTIVITY_COPY = {
+  label: 'Activity',
+  comingSoon: 'More info coming soon!',
+};
+
+export const ACTIVITIES = [
+  {
+    id: 'cyber-ctf',
+    name: 'Cybersecurity CTF',
+    shortName: 'Cyber CTF',
+    icon: 'shield',
+    accent: 'orange',
+    motion: 'pulse',
+    comingSoon: true,
+    tagline: '',
+    description: '',
+    focus: [],
   },
 ];
