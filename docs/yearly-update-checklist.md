@@ -94,6 +94,7 @@ All in `src/content/site.js` unless noted.
 ### 5. Update the content
 
 - [ ] Tracks: `src/content/tracks.js`. Add, remove, or reorder entries and the section follows (compact selectors + one shared briefing panel). Each track needs `focus` chips drawn from its description. If the number of tracks changes, also update "Six tracks" in `TRACKS_INTRO`. Side activities (for example the Cybersecurity CTF) are the `ACTIVITIES` list in the same file: they appear under a divider below the tracks, and show "More info coming soon!" until `comingSoon` is set to `false` and the tagline, description, and focus chips are filled in.
+- [ ] Startup Launchpad: `src/content/launchpad.js`. It is the second tab at the top of the Tracks section, with its own Overview, How it works, Tips, and Rules. Review every paragraph against this year's program; the event dates are written out inside the text ("March 6–7" in the How it works note and in rules 1 and 2), and rule 2 says "six" tracks. The sponsor's name is replaced by its logo wherever it appears in that text (`logo` in the same file; change the `word` and `src` if the sponsor changes, or set `logo: null` for plain text). The "?" note beside the section lead has two paragraphs: `TRACKS_HELP` in `src/content/tracks.js` and `help` in `launchpad.js`. If there is no Launchpad this year, set `enabled: false`: the two tabs and the Launchpad paragraph of the note disappear and the section shows only the tracks.
 - [ ] Why Join and stats: `src/content/whyJoin.js`.
 - [ ] FAQ: `src/content/faq.js`.
 - [ ] Team: `src/content/team.js` and `public/images/team-photos/`.
@@ -151,7 +152,8 @@ Note: the schedule currently in the file is from Rapid Build 2026. Its "Project 
 | MLH badge | `src/content/site.js` (`MLH_SEASON`, `MLH`) |
 | About text | `src/content/site.js` (`ABOUT`) |
 | Landing page text and links | `src/content/site.js` (`LANDING`) |
-| Tracks | `src/content/tracks.js` |
+| Tracks and side activities | `src/content/tracks.js` |
+| Startup Launchpad tab (and whether it is shown) | `src/content/launchpad.js` |
 | Why Join reasons and numbers | `src/content/whyJoin.js` |
 | Sponsors, donors, sponsorship pitch | `src/content/sponsors.js` |
 | Registration link, registration popup | `src/content/site.js` (`REGISTRATION_URL`, `REGISTRATION_PROMPTS`) |

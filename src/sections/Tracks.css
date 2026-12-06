@@ -3,8 +3,98 @@
 
    Desktop: track rail beside a briefing pane (copy | reticle).
    Colour comes from --track-accent. Planet motions: --pulse, --atom, --orbit,
-   --spin, --bounce, --launch.
+   --spin, --bounce, --float, --launch.
+
+   The Startup Launchpad tab (Launchpad.jsx) fills the same console; its extra
+   pieces are in the "Startup Launchpad" block near the end of this file.
    ========================================================================== */
+
+/* ── The two tabs above the console (tracks | Startup Launchpad) ──────────────
+   A framed switch with two large buttons, so it reads as the main choice in
+   the section. These rules restyle the shared .tabs / .tab from base.css here
+   only; FAQ and Team keep the small pills. */
+
+.tracks-views .tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 740px;
+  margin: 0 auto clamp(14px, 2.2vw, 22px);
+  padding: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--space-ink) 45%, var(--color-surface-soft));
+  box-shadow: var(--shadow-card);
+}
+
+.tracks-views .tab {
+  --view-accent: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 7px 14px;
+  border: 1px solid color-mix(in srgb, var(--view-accent) 30%, var(--color-border-soft));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--view-accent) 6%, transparent);
+  color: var(--color-text);
+  font-family: var(--font-accent);
+  font-size: clamp(0.86rem, 1.3vw, 0.98rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-align: center;
+  transition:
+    background var(--duration-base) ease,
+    border-color var(--duration-base) ease,
+    color var(--duration-base) ease,
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* The Launchpad tab takes the Launchpad's colour (set in Tracks.jsx). */
+.tracks-views .tab:nth-child(2) {
+  --view-accent: var(--launchpad-accent, var(--color-accent));
+}
+
+.tracks-views .tab > span {
+  min-width: 0;
+}
+
+.tracks-view-icon {
+  flex: none;
+  color: var(--view-accent);
+  font-size: 1.15em;
+}
+
+.tracks-views .tab:hover {
+  border-color: color-mix(in srgb, var(--view-accent) 70%, transparent);
+  background: color-mix(in srgb, var(--view-accent) 14%, transparent);
+  color: var(--color-heading);
+}
+
+.tracks-views .tab.is-active {
+  border-color: var(--view-accent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--view-accent) 30%, transparent),
+    color-mix(in srgb, var(--view-accent) 14%, transparent)
+  );
+  color: var(--color-heading);
+  box-shadow:
+    inset 0 0 18px color-mix(in srgb, var(--view-accent) 16%, transparent),
+    0 0 26px color-mix(in srgb, var(--view-accent) 38%, transparent);
+}
+
+@media (max-width: 560px) {
+  .tracks-views .tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tracks-views .tab {
+    min-height: 44px;
+  }
+}
 
 .tracks-console {
   --tracks-mono: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', Menlo, Consolas, monospace;
@@ -149,6 +239,32 @@
 
 .tracks-help-tip:empty {
   display: none;
+}
+
+/* One block per paragraph (spans, because the note sits inside the lead's <p>). */
+.tracks-help-tip > span {
+  display: block;
+}
+
+.tracks-help-tip > span + span {
+  margin-top: 0.65em;
+}
+
+.tracks-help-tip strong {
+  font-weight: 700;
+}
+
+/* On narrower screens the "?" can sit near the edge of the page, where a note
+   centred on it would be cut off. Centre the note under the whole lead instead. */
+@media (max-width: 900px) {
+  .tracks-lead {
+    position: relative;
+    display: block;
+  }
+
+  .tracks-help {
+    position: static;
+  }
 }
 
 .tracks-selector {
@@ -387,8 +503,13 @@
 
 .tracks-panel-description {
   max-width: 62ch;
+  margin: 0;
   font-size: clamp(1rem, 1.4vw, 1.08rem);
   line-height: 1.55;
+}
+
+.tracks-panel-description + .tracks-panel-description {
+  margin-top: 0.75em;
 }
 
 /* Blocked-out lines standing in for a description that is not public yet. */
@@ -721,7 +842,73 @@
   }
 }
 
-/* launch — the rocket lifts off and comes back around (Beginner Zone) */
+/* float — an astronaut drifts in zero gravity beside two twinkling stars
+   (Beginner Zone) */
+.track-planet--float svg {
+  animation: track-float 5.5s ease-in-out infinite;
+}
+
+.track-planet--float::before,
+.track-planet--float::after {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-heading);
+  box-shadow: 0 0 6px var(--track-accent);
+  animation: track-twinkle 2.6s ease-in-out infinite;
+}
+
+.track-planet--float::before {
+  top: 3px;
+  right: 3px;
+}
+
+.track-planet--float::after {
+  bottom: 4px;
+  left: 2px;
+  animation-delay: 1.3s;
+}
+
+.tracks-panel-art .track-planet--float::before,
+.tracks-panel-art .track-planet--float::after {
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 10px var(--track-accent);
+}
+
+.tracks-panel-art .track-planet--float::before {
+  top: 10%;
+  right: 10%;
+}
+
+.tracks-panel-art .track-planet--float::after {
+  bottom: 12%;
+  left: 8%;
+}
+
+@keyframes track-float {
+  0%,
+  100% {
+    transform: translate(-0.07em, 0.1em) rotate(-10deg);
+  }
+  50% {
+    transform: translate(0.07em, -0.1em) rotate(10deg);
+  }
+}
+
+@keyframes track-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* launch — the rocket lifts off and comes back around (Startup Launchpad) */
 .track-planet--launch svg {
   animation: track-launch 3.2s ease-in-out infinite;
 }
@@ -858,6 +1045,231 @@
   }
 }
 
+/* ── Startup Launchpad ────────────────────────────────────────────────────── */
+
+/* Rail buttons without a channel number or planet: an icon and a label. */
+.track-select--plain {
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  min-height: 46px;
+}
+
+.track-select-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid color-mix(in srgb, var(--track-accent) 34%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--track-accent) 12%, transparent);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  transition:
+    color var(--duration-base) ease,
+    background var(--duration-base) ease;
+}
+
+.track-select:hover .track-select-icon,
+.track-select:focus-visible .track-select-icon,
+.track-select.is-active .track-select-icon {
+  background: color-mix(in srgb, var(--track-accent) 22%, transparent);
+  color: var(--track-accent);
+}
+
+/* Panes with no art beside the copy (How it works, Tips, Rules). The copy
+   column is a container so the grids below can follow the width of the pane. */
+.tracks-panel-body--wide {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.tracks-panel-body--wide .tracks-panel-copy {
+  container-type: inline-size;
+}
+
+/* The sponsor's logo standing in for its name inside a line of text (tab
+   label, pane title, paragraphs). It scales with the text around it. Only the
+   height is set, so the logo keeps its proportions. */
+.launchpad-logo {
+  display: inline-block;
+  width: auto;
+  height: 1.2em;
+  margin-block: -0.1em;
+  vertical-align: middle;
+}
+
+.launchpad-hook {
+  color: var(--color-heading);
+  font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Shared look of the step cards, tip cards and rules. */
+.launchpad-step,
+.launchpad-tip {
+  border: 1px solid color-mix(in srgb, var(--track-accent) 26%, var(--color-border-soft));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--space-ink) 28%, var(--color-surface-soft));
+}
+
+.launchpad-step h4,
+.launchpad-tip h4 {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.launchpad-step p,
+.launchpad-tip p {
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+/* How it works: Validate, Build, Launch. One column until the pane is wide
+   enough for three. */
+.launchpad-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.launchpad-step {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 14px 16px 16px;
+  border-top: 3px solid var(--track-accent);
+}
+
+.launchpad-step h4 {
+  display: grid;
+  gap: 5px;
+}
+
+.launchpad-step-name {
+  color: var(--track-accent);
+  font-family: var(--tracks-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.launchpad-note {
+  padding: 12px 14px;
+  border-left: 3px solid var(--track-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: color-mix(in srgb, var(--track-accent) 10%, transparent);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Tips: one column until the pane is wide enough for two. */
+.launchpad-tips {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px 12px;
+  margin-top: 4px;
+}
+
+.launchpad-tip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+}
+
+.launchpad-tip-number {
+  color: var(--track-accent);
+  font-family: var(--tracks-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  /* Lines the number up with the first line of the tip's heading. */
+  line-height: 1.3rem;
+  letter-spacing: 0.08em;
+}
+
+.launchpad-tip p {
+  margin-top: 4px;
+}
+
+@container (min-width: 540px) {
+  .launchpad-tips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 600px) {
+  .launchpad-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Rules: the shared Accordion, made smaller and tinted to suit the pane. */
+.launchpad-rules {
+  margin-top: 4px;
+}
+
+.launchpad-rules .accordion {
+  gap: 8px;
+}
+
+.launchpad-rules .accordion-item {
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--space-ink) 28%, var(--color-surface-soft));
+}
+
+.launchpad-rules .accordion-item:hover,
+.launchpad-rules .accordion-item.is-open {
+  border-color: color-mix(in srgb, var(--track-accent) 50%, transparent);
+}
+
+.launchpad-rules .accordion-item.is-open {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--track-accent) 16%, transparent);
+}
+
+.launchpad-rules .accordion-question button {
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: clamp(0.95rem, 1.3vw, 1.02rem);
+}
+
+.launchpad-rules .accordion-chevron {
+  color: var(--track-accent);
+}
+
+.launchpad-rules .accordion-panel-inner > * {
+  padding-inline: 14px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.launchpad-rules .accordion-item .accordion-panel-inner > :last-child {
+  padding-bottom: 14px;
+}
+
+/* The four Launchpad buttons: one row on tablets, two rows on phones. */
+@media (max-width: 860px) {
+  .tracks-selector--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .track-select--plain {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .tracks-selector--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tracks-panel,
   .tracks-panel-status-dot,
@@ -869,6 +1281,9 @@
   .track-planet--spin svg,
   .track-planet--bounce,
   .track-planet--bounce::before,
+  .track-planet--float svg,
+  .track-planet--float::before,
+  .track-planet--float::after,
   .track-planet--launch svg,
   .track-planet--launch::after {
     animation: none;

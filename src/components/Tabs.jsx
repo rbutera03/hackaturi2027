@@ -1,5 +1,5 @@
 // src/components/Tabs.jsx
-// A row of pill buttons for switching between groups (used by FAQ and Team).
+// A row of pill buttons for switching between groups (used by FAQ, Team and Tracks).
 // Styles: .tabs and .tab in src/theme/base.css.
 //
 // Props:

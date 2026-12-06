@@ -14,7 +14,7 @@ This explains the changes made for the 2027 site (branch `space-theme-2027`). If
 
 | Director's goal | What was built |
 | --- | --- |
-| 1. Six official tracks | A "Choose Your Mission" console: six compact planet selectors and one shared briefing panel. Each track has its own colour, animated planet icon, official description, and focus chips. |
+| 1. Six official tracks | A "Choose Your Mission" console: six compact planet selectors and one shared briefing panel. Each track has its own colour, animated planet icon, official description, and focus chips. Two tabs above the console switch it between the tracks and the Hack@URI × Yconic Startup Launchpad, which has its own Overview, How it works, Tips, and Rules. |
 | 2. Why Join Hack@URI? | Seven reason cards (the seventh, the welcoming community, is full width) and a strip of 2026 numbers. |
 | 3. Sponsors, Partners & Donors | Logos on light plates grouped by tier, donors by name, a "Sponsor Hack@URI 2027" block with four benefits, and a contact card (email, inquiry form, donate). Only organizations marked `confirmed: true` are shown; until one is, the section says the list is being confirmed. |
 | 4. Forms & Get Involved | Four cards: Judge Application, Mentor Application, Workshop Proposal, Sponsorship & Partnership Inquiries. Each shows a disabled "Opening soon" button until its link is pasted in. Participant Registration is the Register button in the hero and on the landing page instead of a card (`REGISTRATION_URL` in `content/site.js`). |
@@ -37,7 +37,8 @@ src/
 ├── index.jsx          entry point
 ├── content/           EVERYTHING THAT CHANGES YEARLY (text, dates, links, people)
 │   ├── site.js          event name/date/venue, registration link, section order, contact, socials, MLH, flags
-│   ├── tracks.js        the six tracks
+│   ├── tracks.js        the six tracks and side activities
+│   ├── launchpad.js     the Startup Launchpad tab of the Tracks section
 │   ├── whyJoin.js       reasons and stats
 │   ├── sponsors.js      sponsors, donors, sponsorship pitch
 │   ├── getInvolved.js   judge, mentor, workshop and sponsor form links
@@ -112,7 +113,7 @@ The schedule page, mini-event page, and archive pages are full-screen layers ope
 
 ### Smaller shared pieces instead of repeated code
 
-Several things existed two or three times with small differences. Each is now one component in `src/components/`: `Tabs` (FAQ, Team), `Accordion` (FAQ, mini-event), `PhotoCarousel` and `ProjectCard` (archive, mini-event), `SocialLinks` (Connect, landing), `RegistrationPrompts` (was a popup and a floating card in separate files), `PageOverlay`, `SectionHeading`, and `Reveal`.
+Several things existed two or three times with small differences. Each is now one component in `src/components/`: `Tabs` (FAQ, Team, Tracks), `Accordion` (FAQ, mini-event, Launchpad rules), `PhotoCarousel` and `ProjectCard` (archive, mini-event), `SocialLinks` (Connect, landing), `RegistrationPrompts` (was a popup and a floating card in separate files), `PageOverlay`, `SectionHeading`, and `Reveal`.
 
 ### No new dependencies
 

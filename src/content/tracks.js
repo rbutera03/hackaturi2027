@@ -6,16 +6,25 @@
 //   accent  one of the theme accent colours: cyan, purple, yellow, mint, pink, blue,
 //           orange
 //   motion  the looping animation on the selector's planet:
-//           pulse, atom, orbit, spin, bounce, launch
+//           pulse, atom, orbit, spin, bounce, float, launch
+//           (the rocket icon and `launch` are used by the Startup Launchpad)
 //   focus   short chips drawn from the official track description
+
+import { EVENT } from './site.js';
 
 export const TRACKS_INTRO = {
   title: 'Choose Your Mission',
   lead: 'Six tracks, six ways to explore. Select a track to open its briefing.',
 };
 
-// Shown when the "?" beside the track list is hovered, tapped or activated
-// from the keyboard. `label` is what screen readers call the button.
+// The first tab at the top of the section. The second tab is the Startup
+// Launchpad (content/launchpad.js); the tabs only appear while it is enabled.
+export const TRACKS_TAB_LABEL = `${EVENT.title} Tracks`;
+
+// Shown when the "?" beside the section lead is hovered, tapped or activated
+// from the keyboard. `label` is what screen readers call the button. Words
+// between ** and ** are shown bold. While the Startup Launchpad is enabled, its
+// own paragraph (`help` in content/launchpad.js) is added underneath.
 export const TRACKS_HELP = {
   label: 'How tracks and activities work',
   text: 'You can submit your project to only one main track. Activities are separate, so you can also take part in an activity.',
@@ -86,9 +95,9 @@ export const TRACKS = [
     id: 'beginner-zone',
     name: 'Beginner Zone — Open Innovation',
     shortName: 'Beginner Zone',
-    icon: 'rocket',
+    icon: 'astronaut',
     accent: 'blue',
-    motion: 'launch',
+    motion: 'float',
     tagline: 'Explore, experiment, and build anything.',
     description:
       'New to hackathons? This is your space to explore, experiment, and build! The Beginner Zone welcomes projects of all kinds, giving first-time hackers the freedom to bring any idea to life. With beginner-friendly resources, workshops, and mentorship, no prior hackathon experience is necessary. Just bring your curiosity and creativity!',
@@ -111,14 +120,23 @@ export const ACTIVITY_COPY = {
 export const ACTIVITIES = [
   {
     id: 'cyber-ctf',
-    name: 'Cybersecurity CTF',
+    name: 'Cybersecurity Capture the Flag',
     shortName: 'Cyber CTF',
     icon: 'shield',
     accent: 'orange',
     motion: 'pulse',
-    comingSoon: true,
-    tagline: '',
-    description: '',
-    focus: [],
+    comingSoon: false,
+    tagline: 'Think like a hacker. Solve the challenge. Capture the flag.',
+    description: [
+      'Ready to put your cybersecurity skills to the test? Join the Hack@URI 2027 Cybersecurity Capture the Flag (CTF) Competition! A CTF is a hands-on cybersecurity challenge where participants solve security-related puzzles, investigate vulnerabilities, and uncover hidden flags to earn points.',
+      'Whether you\'re a cybersecurity enthusiast, an experienced CTF competitor, or exploring ethical hacking for the first time, this is your chance to challenge yourself, build practical skills, and connect with other students!',
+    ],
+    focus: [
+      'Cryptography',
+      'Digital forensics',
+      'Web security',
+      'Networking',
+      'Ethical hacking',
+    ],
   },
 ];
