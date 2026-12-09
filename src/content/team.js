@@ -73,7 +73,7 @@ export const TEAM_GROUPS = [
         role: '', 
         major: 'Computer Science', 
         classYear: '2027', 
-        funFact: '“I\'m double jointed', 
+        funFact: 'I\'m double jointed', 
         linkedin: '', 
         github: '' 
       }

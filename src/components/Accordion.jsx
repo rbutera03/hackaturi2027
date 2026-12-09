@@ -16,9 +16,16 @@ import React, { useState } from 'react';
 import { FaChevronDown } from 'react-icons/fa';
 import './Accordion.css';
 
+const renderBold = (text) => {
+  if (!text.includes('**')) return text;
+  return text
+    .split('**')
+    .map((part, index) => (index % 2 === 1 ? <strong key={index}>{part}</strong> : part));
+};
+
 const renderAnswer = (answer) =>
   (Array.isArray(answer) ? answer : [answer]).map((part, index) => {
-    if (typeof part === 'string') return part;
+    if (typeof part === 'string') return <React.Fragment key={index}>{renderBold(part)}</React.Fragment>;
     const isExternal = /^https?:/.test(part.href);
     return (
       <a

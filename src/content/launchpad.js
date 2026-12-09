@@ -46,6 +46,7 @@ export const LAUNCHPAD = {
     paragraphs: [
       'Have a startup idea that could change the world? The Hack@URI × Yconic Startup Launchpad is an opportunity for students to take innovative ideas beyond the traditional hackathon and begin developing real, viable businesses.',
       'Unlike a traditional hackathon, where teams build projects over one weekend, the Startup Launchpad encourages participants to begin working on their ideas before the event, validate their market, gather customer feedback, and prepare to pitch their venture during Hack@URI 2027.',
+      '**You can submit to both a traditional Hack@URI track and the Yconic Startup Launchpad, but they must be two different projects.** Your traditional track project must be built during the hackathon weekend, while your Startup Launchpad project may begin beforehand.',
     ],
   },
 
@@ -121,8 +122,10 @@ export const LAUNCHPAD = {
   // body opens when the rule is selected.
   rules: {
     title: 'Competition Rules & Guidelines',
-    intro:
+    intro: [
       'Please review these guidelines carefully before participating. The Startup Launchpad and the traditional Hack@URI hackathon have different project development timelines.',
+      '**You may submit to both a traditional Hack@URI track and the Yconic Startup Launchpad, but they must be two different projects.**',
+    ],
     items: [
       {
         title: 'Startup Launchpad projects may begin before the event.',
@@ -131,10 +134,6 @@ export const LAUNCHPAD = {
       {
         title: 'Traditional hackathon projects must be started during the event.',
         body: 'If you choose to compete in one of the six traditional Hack@URI tracks, the project you submit must be newly developed during the official March 6–7 hackathon weekend. A pre-existing or previously developed project cannot be submitted as a new traditional hackathon entry.',
-      },
-      {
-        title: 'Students may participate in both opportunities.',
-        body: 'Participants may enter the Startup Launchpad and compete in a traditional Hack@URI track, provided they submit two separate projects that follow their respective competition rules.',
       },
       {
         title: 'Projects must be original and accurately represented.',

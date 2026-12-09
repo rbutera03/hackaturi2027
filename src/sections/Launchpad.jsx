@@ -25,9 +25,7 @@ const RULE_ITEMS = LAUNCHPAD.rules.items.map((rule, index) => ({
   answer: rule.body,
 }));
 
-// A piece of Launchpad text with the sponsor's logo in place of its name
-// (LAUNCHPAD.logo). The name stays as the image's alt text.
-export const LaunchpadText = ({ text }) => {
+const withLogo = (text) => {
   const { logo } = LAUNCHPAD;
   if (!logo || !text.includes(logo.word)) return text;
   return text.split(logo.word).map((part, index) => (
@@ -36,6 +34,19 @@ export const LaunchpadText = ({ text }) => {
       {part}
     </React.Fragment>
   ));
+};
+
+// A piece of Launchpad text with **bold** phrases and the sponsor's logo in
+// place of its name (LAUNCHPAD.logo). The name stays as the image's alt text.
+export const LaunchpadText = ({ text }) => {
+  if (!text.includes('**')) return withLogo(text);
+  return text.split('**').map((part, index) =>
+    index % 2 === 1 ? (
+      <strong key={index}>{withLogo(part)}</strong>
+    ) : (
+      <React.Fragment key={index}>{withLogo(part)}</React.Fragment>
+    ),
+  );
 };
 
 const Overview = () => {
@@ -144,6 +155,7 @@ const Tips = () => {
 
 const Rules = () => {
   const { title, intro } = LAUNCHPAD.rules;
+  const introParagraphs = Array.isArray(intro) ? intro : [intro];
   const idPrefix = useId();
   return (
     <div className="tracks-panel-body tracks-panel-body--wide">
@@ -151,9 +163,14 @@ const Rules = () => {
         <h3 className="track-name">
           <LaunchpadText text={title} />
         </h3>
-        <p className="tracks-panel-description">
-          <LaunchpadText text={intro} />
-        </p>
+        {introParagraphs.map((paragraph, index) => (
+          <p
+            key={paragraph}
+            className={`tracks-panel-description${index > 0 ? ' launchpad-rules-callout' : ''}`}
+          >
+            <LaunchpadText text={paragraph} />
+          </p>
+        ))}
         <div className="launchpad-rules">
           <Accordion idPrefix={`${idPrefix}rule`} items={RULE_ITEMS} headingAs="h4" />
         </div>
