@@ -23,23 +23,25 @@ export const SPONSORS = [
 
   // ── Gold ────────────────────────────────────────────────────────────────────
   { name: 'Rise Up', tier: 'gold', logo: '/images/sponsors/riseup.png', url: '', confirmed: true },
-  { name: 'Joel Steele', tier: 'gold', logo: '/images/sponsors/joel_steel.png', url: '', confirmed: true },
+  { name: 'Joel Steele', tier: 'gold', logo: '/images/sponsors/joel_steele.png', url: '', confirmed: true },
 
   // ── Silver ──────────────────────────────────────────────────────────────────
   { name: 'Amazon', tier: 'silver', logo: '/images/sponsors/amazon.png', url: '', confirmed: true },
   { name: 'Brightstar', tier: 'silver', logo: '/images/sponsors/brightstar.png', url: '', confirmed: true },
   { name: 'Innovation Labs', tier: 'silver', logo: '/images/sponsors/innovation_labs.png', url: '', confirmed: true },
+  { name: 'URI College of Business', tier: 'silver', logo: '/images/sponsors/uri_CoB.png', url: '', confirmed: true },
+
 
   // ── Bronze ──────────────────────────────────────────────────────────────────
   { name: 'First Point Power', tier: 'bronze', logo: '/images/sponsors/first_point_power.png', url: '', confirmed: true },
   { name: 'American Systems', tier: 'bronze', logo: '/images/sponsors/american_systems.png', url: '', confirmed: true },
+  { name: 'URI CCEE', tier: 'bronze', logo: '/images/sponsors/uri_CCEE.png', url: '', confirmed: true },
   { name: 'Toray Plastics (America) Inc.', tier: 'bronze', logo: '/images/sponsors/toray.png', url: '', confirmed: true },
 
   // ── Partners ────────────────────────────────────────────────────────────────
   { name: 'MLH', tier: 'partner', logo: '/images/sponsors/mlh.png', url: '', confirmed: true },
   { name: 'Pure Buttons', tier: 'partner', logo: '/images/sponsors/pure_buttons.png', url: '', confirmed: true },
   { name: 'URI College of Arts and Sciences', tier: 'partner', logo: '/images/sponsors/uri_CaS.png', url: '', confirmed: true },
-  { name: 'URI College of Business', tier: 'partner', logo: '/images/sponsors/uri_CoB.png', url: '', confirmed: true },
 ];
 
 // Individual donors, listed by name. Same rule: only confirmed: true is shown.
