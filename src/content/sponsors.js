@@ -41,6 +41,7 @@ export const SPONSORS = [
   // ── Partners ────────────────────────────────────────────────────────────────
   { name: 'MLH', tier: 'partner', logo: '/images/sponsors/mlh.png', url: '', confirmed: true },
   { name: 'Pure Buttons', tier: 'partner', logo: '/images/sponsors/pure_buttons.png', url: '', confirmed: true },
+  { name: 'Monster Energy', tier: 'partner', logo: '/images/sponsors/monster.png', url: '', confirmed: true },
   { name: 'URI College of Arts and Sciences', tier: 'partner', logo: '/images/sponsors/uri_CaS.png', url: '', confirmed: true },
 ];
 
