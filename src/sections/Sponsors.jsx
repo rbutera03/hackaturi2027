@@ -14,8 +14,8 @@
 // normal page flow instead; the crawl (and its wheel handler) is disabled
 // there so a swipe always scrolls the page.
 
-import React, { useEffect, useRef, useState } from 'react';
-import { FaEnvelope, FaExternalLinkAlt, FaHeart } from 'react-icons/fa';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { FaEnvelope, FaExternalLinkAlt, FaHeart, FaInfoCircle } from 'react-icons/fa';
 import Reveal from '../components/Reveal.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { DONORS, SPONSORS, SPONSORS_COPY, SPONSORSHIP, SPONSOR_TIERS } from '../content/sponsors.js';
@@ -38,18 +38,47 @@ const SponsorLogo = ({ sponsor }) => {
   // text instead of the <img> alt text, which is pale on the plate's
   // light centre and washes out (see .sponsor-plate-name in Sponsors.css).
   const [logoMissing, setLogoMissing] = useState(!sponsor.logo);
+  const noteId = useId();
   const content =
     logoMissing || !sponsor.logo ? (
       <span className="sponsor-plate-name">{sponsor.name}</span>
     ) : (
       <img src={sponsor.logo} alt={sponsor.name} loading="lazy" onError={() => setLogoMissing(true)} />
     );
-  return sponsor.url ? (
-    <a className="sponsor-plate" href={sponsor.url} target="_blank" rel="noopener noreferrer">
+  const describedBy = sponsor.hoverNote ? noteId : undefined;
+  const badge = sponsor.hoverNote && (
+    <span className="sponsor-plate-badge" aria-hidden="true">
+      <FaInfoCircle size={13} />
+    </span>
+  );
+  const plate = sponsor.url ? (
+    <a
+      className="sponsor-plate"
+      href={sponsor.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-describedby={describedBy}
+    >
       {content}
+      {badge}
     </a>
   ) : (
-    <span className="sponsor-plate">{content}</span>
+    <span className="sponsor-plate" aria-describedby={describedBy}>
+      {content}
+      {badge}
+    </span>
+  );
+  // The note sits beside the plate, not inside it: the plate's clip-path
+  // would clip anything drawn outside its beveled shape.
+  return (
+    <>
+      {plate}
+      {sponsor.hoverNote && (
+        <span className="sponsor-plate-note" id={noteId} role="tooltip">
+          {sponsor.hoverNote}
+        </span>
+      )}
+    </>
   );
 };
 

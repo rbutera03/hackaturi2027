@@ -23,7 +23,16 @@ export const SPONSORS = [
 
   // ── Gold ────────────────────────────────────────────────────────────────────
   { name: 'Rise Up', tier: 'gold', logo: '/images/sponsors/riseup.png', url: 'https://rise-upinnovation.org/', confirmed: true },
-  { name: 'Joel Steele', tier: 'gold', logo: '/images/sponsors/joel_steele.png', url: 'https://a.co/d/0i7Dv66r', confirmed: true },
+  {
+    name: 'Joel Steele',
+    tier: 'gold',
+    logo: '/images/sponsors/joel_steele.png',
+    url: 'https://a.co/d/0i7Dv66r',
+    confirmed: true,
+    // Shown in a tooltip when visitors hover or focus the logo.
+    hoverNote:
+      'Joel is promoting his book, which helps younger people get a head start in life. He will have copies of his book at the event discounted to $15 for attendees!',
+  },
 
   // ── Silver ──────────────────────────────────────────────────────────────────
   { name: 'Amazon', tier: 'silver', logo: '/images/sponsors/amazon.png', url: 'https://aws.amazon.com/', confirmed: true },

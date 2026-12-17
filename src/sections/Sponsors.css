@@ -324,6 +324,89 @@ a.sponsor-plate:focus-visible {
     drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
 }
 
+/* "More info" badge: marks plates that have a hoverNote. Bare icon with a
+   soft tier-coloured glow inside the plate's clip-path — top-right is the
+   free corner, the corner ticks own top-left and bottom-right — and it
+   never intercepts clicks. */
+.sponsor-plate-badge {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--plate-rim) 55%, transparent) 0%,
+    color-mix(in srgb, var(--plate-rim) 18%, transparent) 55%,
+    transparent 75%
+  );
+  color: color-mix(in srgb, var(--plate-rim) 95%, transparent);
+  pointer-events: none;
+}
+
+/* Dark edge keeps the icon readable on the plate's light centre pocket. */
+.sponsor-plate-badge svg {
+  filter: drop-shadow(0 1px 2px rgba(7, 10, 46, 0.85));
+}
+
+/* Positioning context for the hover note below. */
+.sponsor-logos li {
+  position: relative;
+}
+
+/* Optional note shown when a sponsor has `hoverNote` in content/sponsors.js.
+   It is a sibling of .sponsor-plate (whose clip-path would clip a child)
+   and hangs below the logo, pointing up at it. */
+.sponsor-plate-note {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 5;
+  width: max-content;
+  max-width: min(300px, 80vw);
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-strong);
+  box-shadow: var(--shadow-card-hover), var(--shadow-glow);
+  color: var(--color-text);
+  font-family: var(--font-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-fast) ease,
+    visibility var(--duration-fast);
+}
+
+.sponsor-plate-note::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--color-surface-strong);
+  border-left: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.sponsor-logos li:hover .sponsor-plate-note,
+.sponsor-logos li:focus-within .sponsor-plate-note {
+  opacity: 1;
+  visibility: visible;
+}
+
 @media (prefers-reduced-motion: reduce) {
   a.sponsor-plate:hover,
   a.sponsor-plate:focus-visible {
