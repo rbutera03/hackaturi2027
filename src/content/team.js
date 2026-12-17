@@ -130,7 +130,7 @@ export const TEAM_GROUPS = [
         role: '', 
         major: 'Data Science', 
         classYear: '2027', 
-        funFact: '', 
+        funFact: 'I\'m a big lego fan', 
         linkedin: '', 
         github: '' 
       },

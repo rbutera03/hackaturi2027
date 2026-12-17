@@ -18,31 +18,31 @@ export const SPONSOR_TIERS = [
 
 export const SPONSORS = [
   // ── Platinum ────────────────────────────────────────────────────────────────────
-  { name: 'yconic', tier: 'platinum', logo: '/images/sponsors/yconic.png', url: '', confirmed: true },
-  { name: 'privisocial', tier: 'platinum', logo: '/images/sponsors/privisocial.png', url: '', confirmed: true },
+  { name: 'yconic', tier: 'platinum', logo: '/images/sponsors/yconic.png', url: 'https://yconic.ai/', confirmed: true },
+  { name: 'privisocial', tier: 'platinum', logo: '/images/sponsors/privisocial.png', url: 'https://privisocial.com/', confirmed: true },
 
   // ── Gold ────────────────────────────────────────────────────────────────────
-  { name: 'Rise Up', tier: 'gold', logo: '/images/sponsors/riseup.png', url: '', confirmed: true },
-  { name: 'Joel Steele', tier: 'gold', logo: '/images/sponsors/joel_steele.png', url: '', confirmed: true },
+  { name: 'Rise Up', tier: 'gold', logo: '/images/sponsors/riseup.png', url: 'https://rise-upinnovation.org/', confirmed: true },
+  { name: 'Joel Steele', tier: 'gold', logo: '/images/sponsors/joel_steele.png', url: 'https://a.co/d/0i7Dv66r', confirmed: true },
 
   // ── Silver ──────────────────────────────────────────────────────────────────
-  { name: 'Amazon', tier: 'silver', logo: '/images/sponsors/amazon.png', url: '', confirmed: true },
-  { name: 'Brightstar', tier: 'silver', logo: '/images/sponsors/brightstar.png', url: '', confirmed: true },
-  { name: 'Innovation Labs', tier: 'silver', logo: '/images/sponsors/innovation_labs.png', url: '', confirmed: true },
-  { name: 'URI College of Business', tier: 'silver', logo: '/images/sponsors/uri_CoB.png', url: '', confirmed: true },
+  { name: 'Amazon', tier: 'silver', logo: '/images/sponsors/amazon.png', url: 'https://aws.amazon.com/', confirmed: true },
+  { name: 'Brightstar', tier: 'silver', logo: '/images/sponsors/brightstar.png', url: 'https://www.brightstarlottery.com/', confirmed: true },
+  { name: 'Innovation Labs', tier: 'silver', logo: '/images/sponsors/innovation_labs.png', url: 'https://web.uri.edu/innovate/', confirmed: true },
+  { name: 'URI College of Business', tier: 'silver', logo: '/images/sponsors/uri_CoB.png', url: 'https://web.uri.edu/business/', confirmed: true },
 
 
   // ── Bronze ──────────────────────────────────────────────────────────────────
-  { name: 'First Point Power', tier: 'bronze', logo: '/images/sponsors/first_point_power.png', url: '', confirmed: true },
-  { name: 'American Systems', tier: 'bronze', logo: '/images/sponsors/american_systems.png', url: '', confirmed: true },
-  { name: 'URI CCEE', tier: 'bronze', logo: '/images/sponsors/uri_CCEE.png', url: '', confirmed: true },
-  { name: 'Toray Plastics (America) Inc.', tier: 'bronze', logo: '/images/sponsors/toray.png', url: '', confirmed: true },
+  { name: 'First Point Power', tier: 'bronze', logo: '/images/sponsors/first_point_power.png', url: 'https://www.firstpointpower.com/', confirmed: true },
+  { name: 'American Systems', tier: 'bronze', logo: '/images/sponsors/american_systems.png', url: 'https://www.americansystems.com/', confirmed: true },
+  { name: 'URI CCEE', tier: 'bronze', logo: '/images/sponsors/uri_CCEE.png', url: 'https://career.uri.edu/', confirmed: true },
+  { name: 'Toray Plastics (America) Inc.', tier: 'bronze', logo: '/images/sponsors/toray.png', url: 'https://www.toraytpa.com/', confirmed: true },
 
   // ── Partners ────────────────────────────────────────────────────────────────
-  { name: 'MLH', tier: 'partner', logo: '/images/sponsors/mlh.png', url: '', confirmed: true },
-  { name: 'Pure Buttons', tier: 'partner', logo: '/images/sponsors/pure_buttons.png', url: '', confirmed: true },
-  { name: 'Monster Energy', tier: 'partner', logo: '/images/sponsors/monster.png', url: '', confirmed: true },
-  { name: 'URI College of Arts and Sciences', tier: 'partner', logo: '/images/sponsors/uri_CaS.png', url: '', confirmed: true },
+  { name: 'MLH', tier: 'partner', logo: '/images/sponsors/mlh.png', url: 'https://mlh.io/', confirmed: true },
+  { name: 'Pure Buttons', tier: 'partner', logo: '/images/sponsors/pure_buttons.png', url: 'https://mlh.link/MLH-PureButtons-hackathons', confirmed: true },
+  { name: 'Monster Energy', tier: 'partner', logo: '/images/sponsors/monster.png', url: 'https://www.monsterenergy.com/en-us/', confirmed: true },
+  { name: 'URI College of Arts and Sciences', tier: 'partner', logo: '/images/sponsors/uri_CaS.png', url: 'https://web.uri.edu/artsci/', confirmed: true },
 ];
 
 // Individual donors, listed by name. Same rule: only confirmed: true is shown.
